@@ -4,7 +4,7 @@ html[data-store-theme="light"] .admin-ui { --glass: rgb(255 253 252 / 60%); }
 .admin-ui .ambient-environment { height: 100%; opacity: .85; background: radial-gradient(ellipse 550px 700px at 95% 25%, var(--ambient),transparent), radial-gradient(ellipse 500px 650px at 0% 65%,var(--ambient),transparent); }
 .admin-ui .ambient-environment::before { animation: none; }
 .admin-ui .admin-header { border-radius: 0; top: 0; margin: 0; width: 100%; border-width: 0 0 1px; }
-.admin-ui .admin-header .nav { max-width: 1320px; }
+.admin-ui .admin-header .nav { max-width: 1320px; height: auto; min-height: 76px; padding-block: 12px; }
 .admin-header-label { font-size: 10px; letter-spacing: .2em; color: var(--muted); margin-right: auto; padding-left: 22px; border-left: 1px solid var(--border); }
 .admin-ui .admin-account-link { font-size: 12px; min-height: 44px; display: flex; align-items: center; padding: 10px; }
 .admin-ui .nav-actions .button { min-height: 42px; font-size: 12px; }
@@ -84,7 +84,9 @@ html[data-store-theme="light"] .admin-ui { --glass: rgb(255 253 252 / 60%); }
 .admin-ui .footer-grid, .admin-ui .floating-contact { display: none; }
 .admin-ui .footer-bottom { padding: 22px 0; }
 @media(max-width:760px) {
-  .admin-ui .admin-header .nav { height: 70px; width: calc(100% - 24px); }
+  .admin-ui .admin-header .nav { height: auto; min-height: 70px; width: calc(100% - 24px); gap: 12px; }
+  .admin-ui .admin-header .nav-actions { min-width: 0; max-width: 100%; gap: 8px; }
+  .admin-ui .admin-header .desktop-language { max-width: 100%; }
   .admin-header-label, .admin-ui .admin-account-link { display: none; }
   .admin-ui .nav-actions .button { padding: 9px 12px; font-size: 11px; }
   .admin-ui .admin-workspace { width: calc(100% - 28px); padding-top: 28px; }

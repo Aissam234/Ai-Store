@@ -1832,7 +1832,7 @@
   "Full name": {
     "fr": "Nom complet",
     "ar": "الاسم الكامل",
-    "ma": "الاسم الكامل"
+    "ma": "السمية كاملة"
   },
   "WhatsApp number": {
     "fr": "Numéro WhatsApp",
@@ -2343,5 +2343,885 @@
     "fr": "Enregistrement impossible. Un produit a pu changer. Actualisez le panier et réessayez. Aucun paiement effectué.",
     "ar": "تعذّر الحفظ. ربما تغيّر أحد المنتجات أو لم يعد متاحًا. حدّث السلة وحاول مجددًا. لم يُخصم أي مبلغ.",
     "ma": "ما تحفظاتش المسودة. يمكن شي منتج تبدّل ولا ما بقاش متاح. حدّث السلة وعاود جرّب. ما تخلّص والو."
+  },
+  "Reseller Area": {
+    "fr": "Espace revendeur",
+    "ar": "مساحة الموزعين",
+    "ma": "فضاء الموزعين"
+  },
+  "Resellers": {
+    "fr": "Revendeurs",
+    "ar": "الموزعون",
+    "ma": "الموزعين"
+  },
+  "Build your resale business with personal support and private pricing on selected digital products.": {
+    "fr": "Développez votre activité avec un accompagnement personnel et des tarifs privés sur une sélection de produits numériques.",
+    "ar": "طوّر نشاط إعادة البيع بدعم شخصي وأسعار خاصة لمنتجات رقمية مختارة.",
+    "ma": "طوّر خدمة إعادة البيع بدعم شخصي وأثمنة خاصة لمنتوجات رقمية مختارة."
+  },
+  "Private prices on selected products": {
+    "fr": "Tarifs privés sur une sélection de produits",
+    "ar": "أسعار خاصة لمنتجات مختارة",
+    "ma": "أثمنة خاصة لمنتوجات مختارة"
+  },
+  "One account across your devices": {
+    "fr": "Un compte sur tous vos appareils",
+    "ar": "حساب واحد على جميع أجهزتك",
+    "ma": "حساب واحد فجميع أجهزتك"
+  },
+  "Personal support on WhatsApp": {
+    "fr": "Accompagnement personnel sur WhatsApp",
+    "ar": "دعم شخصي عبر واتساب",
+    "ma": "مساعدة شخصية فواتساب"
+  },
+  "Apply, wait for approval, then redeem your personal activation code. Approval alone does not activate access.": {
+    "fr": "Déposez votre candidature, attendez son approbation, puis utilisez votre code personnel. L’approbation seule n’active pas l’accès.",
+    "ar": "قدّم طلبك وانتظر الموافقة ثم استخدم رمز التفعيل الشخصي. الموافقة وحدها لا تفعّل الوصول.",
+    "ma": "دفع الطلب وتسنى الموافقة، ومن بعد استعمل كود التفعيل ديالك. الموافقة بوحدها ما كتفعّلش الولوج."
+  },
+  "Orders are manual and subject to availability. Saving an order does not collect payment or reserve stock. Confirm payment and delivery with AI STORE. You set your own resale prices. Do not share activation codes or misrepresent product terms.": {
+    "fr": "Les commandes sont manuelles et soumises à disponibilité. Enregistrer une commande ne prélève aucun paiement et ne réserve aucun stock. Confirmez le paiement et la livraison avec AI STORE. Vous fixez vos prix de revente. Ne partagez pas vos codes et respectez les conditions des produits.",
+    "ar": "الطلبات يدوية وتخضع للتوفر. حفظ الطلب لا يحصّل دفعة ولا يحجز مخزونًا. أكّد الدفع والتسليم مع AI STORE. تحدد أسعار إعادة البيع بنفسك. لا تشارك رموز التفعيل ولا تحرّف شروط المنتجات.",
+    "ma": "الطلبات يدوية وعلى حساب التوفر. حفظ الطلب ما كيخلّصش وما كيحجزش المخزون. أكد الخلاص والتسليم مع AI STORE. نتا كتحدد ثمن إعادة البيع. ما تشاركش أكواد التفعيل وما تبدلش شروط المنتوجات."
+  },
+  "Application received. We will review it before issuing an activation code.": {
+    "fr": "Candidature reçue. Nous l’examinerons avant de délivrer un code d’activation.",
+    "ar": "تم استلام الطلب. سنراجعه قبل إصدار رمز التفعيل.",
+    "ma": "توصلنا بالطلب. غادي نراجعوه قبل ما نعطيوك كود التفعيل."
+  },
+  "Apply to Become a Reseller": {
+    "fr": "Devenir revendeur",
+    "ar": "التقدم للانضمام كموزع",
+    "ma": "قدم طلب باش تولي موزع"
+  },
+  "Redeem activation code": {
+    "fr": "Utiliser un code d’activation",
+    "ar": "استخدام رمز التفعيل",
+    "ma": "استعمل كود التفعيل"
+  },
+  "Your code is personal, single-use and linked to your account.": {
+    "fr": "Votre code est personnel, à usage unique et lié à votre compte.",
+    "ar": "رمزك شخصي ويستخدم مرة واحدة ومرتبط بحسابك.",
+    "ma": "الكود ديالك شخصي ومرتبط بحسابك وكيتستعمل مرة وحدة."
+  },
+  "Activation code": {
+    "fr": "Code d’activation",
+    "ar": "رمز التفعيل",
+    "ma": "كود التفعيل"
+  },
+  "Checking…": {
+    "fr": "Vérification…",
+    "ar": "جارٍ التحقق…",
+    "ma": "كنتحققو…"
+  },
+  "Activate reseller access": {
+    "fr": "Activer l’accès revendeur",
+    "ar": "تفعيل وصول الموزع",
+    "ma": "فعّل ولوج الموزع"
+  },
+  "Sign in to continue": {
+    "fr": "Connectez-vous pour continuer",
+    "ar": "سجّل الدخول للمتابعة",
+    "ma": "دخل لحسابك باش تكمل"
+  },
+  "Please sign in to continue.": {
+    "fr": "Veuillez vous connecter pour continuer.",
+    "ar": "يرجى تسجيل الدخول للمتابعة.",
+    "ma": "دخل لحسابك باش تكمل."
+  },
+  "Reseller application": {
+    "fr": "Candidature revendeur",
+    "ar": "طلب الانضمام كموزع",
+    "ma": "طلب الانضمام كموزع"
+  },
+  "Applications are manually reviewed. Approval does not activate reseller access.": {
+    "fr": "Les candidatures sont examinées manuellement. L’approbation n’active pas l’accès revendeur.",
+    "ar": "تُراجع الطلبات يدويًا. الموافقة لا تفعّل وصول الموزع.",
+    "ma": "الطلبات كتراجع يدوياً. الموافقة ما كتفعّلش ولوج الموزع."
+  },
+  "Reseller terms": {
+    "fr": "Conditions du programme revendeur",
+    "ar": "شروط برنامج الموزعين",
+    "ma": "شروط برنامج الموزعين"
+  },
+  "New applications are currently closed.": {
+    "fr": "Les nouvelles candidatures sont actuellement fermées.",
+    "ar": "استقبال الطلبات الجديدة مغلق حاليًا.",
+    "ma": "الطلبات الجديدة مسدودة دابا."
+  },
+  "Country or city": {
+    "fr": "Pays ou ville",
+    "ar": "الدولة أو المدينة",
+    "ma": "البلاد أو المدينة"
+  },
+  "Previous experience": {
+    "fr": "Expérience précédente",
+    "ar": "الخبرة السابقة",
+    "ma": "التجربة السابقة"
+  },
+  "Resale channels": {
+    "fr": "Canaux de revente",
+    "ar": "قنوات إعادة البيع",
+    "ma": "فين غادي تعاود تبيع"
+  },
+  "Monthly order volume": {
+    "fr": "Volume mensuel de commandes",
+    "ar": "حجم الطلبات الشهري",
+    "ma": "عدد الطلبات فالشهر"
+  },
+  "Additional information": {
+    "fr": "Informations complémentaires",
+    "ar": "معلومات إضافية",
+    "ma": "معلومات إضافية"
+  },
+  "I accept the reseller terms.": {
+    "fr": "J’accepte les conditions du programme revendeur.",
+    "ar": "أوافق على شروط برنامج الموزعين.",
+    "ma": "موافق على شروط برنامج الموزعين."
+  },
+  "Send Application via WhatsApp": {
+    "fr": "Envoyer la candidature sur WhatsApp",
+    "ar": "إرسال الطلب عبر واتساب",
+    "ma": "صيفط الطلب فواتساب"
+  },
+  "Submit application": {
+    "fr": "Envoyer la candidature",
+    "ar": "تقديم الطلب",
+    "ma": "صيفط الطلب"
+  },
+  "Reseller products": {
+    "fr": "Produits revendeurs",
+    "ar": "منتجات الموزعين",
+    "ma": "منتوجات الموزعين"
+  },
+  "No reseller products are available yet.": {
+    "fr": "Aucun produit revendeur disponible pour le moment.",
+    "ar": "لا توجد منتجات متاحة للموزعين بعد.",
+    "ma": "ما كاينينش منتوجات للموزعين دابا."
+  },
+  "Savings": {
+    "fr": "Économies",
+    "ar": "التوفير",
+    "ma": "التوفير"
+  },
+  "Added to selection": {
+    "fr": "Ajouté à la sélection",
+    "ar": "تمت الإضافة إلى الاختيارات",
+    "ma": "تزاد للاختيارات"
+  },
+  "Add to reseller checkout": {
+    "fr": "Ajouter à la commande revendeur",
+    "ar": "إضافة إلى طلب الموزع",
+    "ma": "زيد لطلب الموزع"
+  },
+  "Reseller checkout": {
+    "fr": "Commande revendeur",
+    "ar": "طلب الموزع",
+    "ma": "طلب الموزع"
+  },
+  "No payment is collected and no stock is reserved. Confirm availability and fulfillment on WhatsApp.": {
+    "fr": "Aucun paiement ni réservation de stock. Confirmez la disponibilité et la livraison sur WhatsApp.",
+    "ar": "لا يُحصّل أي دفع ولا يُحجز مخزون. أكّد التوفر والتنفيذ عبر واتساب.",
+    "ma": "ما كاين لا خلاص لا حجز للمخزون. أكد التوفر والتسليم فواتساب."
+  },
+  "Select products above to begin.": {
+    "fr": "Sélectionnez des produits ci-dessus pour commencer.",
+    "ar": "اختر المنتجات أعلاه للبدء.",
+    "ma": "ختار المنتوجات الفوق باش تبدا."
+  },
+  "Reseller order history": {
+    "fr": "Historique des commandes revendeur",
+    "ar": "سجل طلبات الموزع",
+    "ma": "تاريخ طلبات الموزع"
+  },
+  "Your latest 50 reseller orders. Prices are rechecked when you order again.": {
+    "fr": "Vos 50 dernières commandes revendeur. Les prix sont revérifiés lors d’une nouvelle commande.",
+    "ar": "آخر 50 طلبًا للموزع. تُراجع الأسعار عند الطلب مجددًا.",
+    "ma": "آخر 50 طلب ديالك كموزع. الأثمنة كتراجع ملي كتعاود تطلب."
+  },
+  "No reseller orders yet.": {
+    "fr": "Aucune commande revendeur pour le moment.",
+    "ar": "لا توجد طلبات موزع بعد.",
+    "ma": "ما كاينينش طلبات الموزع بعد."
+  },
+  "Payment confirmed by administrator": {
+    "fr": "Paiement confirmé par l’administrateur",
+    "ar": "الدفع مؤكد من المسؤول",
+    "ma": "المسؤول أكد الخلاص"
+  },
+  "Unpaid draft": {
+    "fr": "Brouillon non payé",
+    "ar": "مسودة غير مدفوعة",
+    "ma": "طلب محفوظ ما مخلّصش"
+  },
+  "Review these products again": {
+    "fr": "Revoir ces produits",
+    "ar": "مراجعة هذه المنتجات مجددًا",
+    "ma": "راجع هاد المنتوجات من جديد"
+  },
+  "Membership": {
+    "fr": "Adhésion",
+    "ar": "العضوية",
+    "ma": "العضوية"
+  },
+  "Not activated": {
+    "fr": "Non activé",
+    "ar": "غير مفعّل",
+    "ma": "ما مفعلش"
+  },
+  "Application": {
+    "fr": "Candidature",
+    "ar": "الطلب",
+    "ma": "الطلب"
+  },
+  "WhatsApp support": {
+    "fr": "Assistance WhatsApp",
+    "ar": "دعم واتساب",
+    "ma": "الدعم فواتساب"
+  },
+  "The reseller program is currently unavailable.": {
+    "fr": "Le programme revendeur est actuellement indisponible.",
+    "ar": "برنامج الموزعين غير متاح حاليًا.",
+    "ma": "برنامج الموزعين ما متوفرش دابا."
+  },
+  "ACTIVE": {
+    "fr": "Actif",
+    "ar": "نشط",
+    "ma": "مفعّل"
+  },
+  "SUSPENDED": {
+    "fr": "Suspendu",
+    "ar": "معلّق",
+    "ma": "موقوف"
+  },
+  "REVOKED": {
+    "fr": "Révoqué",
+    "ar": "ملغى",
+    "ma": "ملغي"
+  },
+  "PENDING": {
+    "fr": "En attente",
+    "ar": "قيد الانتظار",
+    "ma": "كيتسنى المراجعة"
+  },
+  "APPROVED": {
+    "fr": "Approuvé",
+    "ar": "موافق عليه",
+    "ma": "مقبول"
+  },
+  "REJECTED": {
+    "fr": "Refusé",
+    "ar": "مرفوض",
+    "ma": "مرفوض"
+  },
+  "Applications": {
+    "fr": "Candidatures",
+    "ar": "الطلبات",
+    "ma": "الطلبات"
+  },
+  "Active Resellers": {
+    "fr": "Revendeurs actifs",
+    "ar": "الموزعون النشطون",
+    "ma": "الموزعين المفعّلين"
+  },
+  "Activation Codes": {
+    "fr": "Codes d’activation",
+    "ar": "رموز التفعيل",
+    "ma": "أكواد التفعيل"
+  },
+  "Reseller Products and Pricing": {
+    "fr": "Produits et tarifs revendeurs",
+    "ar": "منتجات وأسعار الموزعين",
+    "ma": "منتوجات وأثمنة الموزعين"
+  },
+  "Reseller Orders": {
+    "fr": "Commandes revendeurs",
+    "ar": "طلبات الموزعين",
+    "ma": "طلبات الموزعين"
+  },
+  "Settings": {
+    "fr": "Paramètres",
+    "ar": "الإعدادات",
+    "ma": "الإعدادات"
+  },
+  "Total applications": {
+    "fr": "Total des candidatures",
+    "ar": "إجمالي الطلبات",
+    "ma": "مجموع الطلبات"
+  },
+  "Pending applications": {
+    "fr": "Candidatures en attente",
+    "ar": "طلبات قيد الانتظار",
+    "ma": "طلبات كتسنى"
+  },
+  "Approved applications": {
+    "fr": "Candidatures approuvées",
+    "ar": "الطلبات الموافق عليها",
+    "ma": "الطلبات المقبولة"
+  },
+  "Suspended resellers": {
+    "fr": "Revendeurs suspendus",
+    "ar": "الموزعون المعلّقون",
+    "ma": "الموزعين الموقوفين"
+  },
+  "Confirmed revenue": {
+    "fr": "Revenus confirmés",
+    "ar": "الإيرادات المؤكدة",
+    "ma": "المداخيل المؤكدة"
+  },
+  "Unused activation codes": {
+    "fr": "Codes d’activation inutilisés",
+    "ar": "رموز تفعيل غير مستخدمة",
+    "ma": "أكواد ما تستعملوش"
+  },
+  "Revenue includes only payments confirmed manually by an administrator.": {
+    "fr": "Les revenus comprennent uniquement les paiements confirmés manuellement par un administrateur.",
+    "ar": "تشمل الإيرادات فقط المدفوعات المؤكدة يدويًا من المسؤول.",
+    "ma": "المداخيل فيها غير الخلاص اللي أكدو المسؤول يدوياً."
+  },
+  "Recent administrative activity": {
+    "fr": "Activité administrative récente",
+    "ar": "النشاط الإداري الأخير",
+    "ma": "آخر النشاطات الإدارية"
+  },
+  "Bound account": {
+    "fr": "Compte associé",
+    "ar": "الحساب المرتبط",
+    "ma": "الحساب المرتبط"
+  },
+  "Application details": {
+    "fr": "Détails de la candidature",
+    "ar": "تفاصيل الطلب",
+    "ma": "تفاصيل الطلب"
+  },
+  "Terms accepted": {
+    "fr": "Conditions acceptées",
+    "ar": "قبول الشروط",
+    "ma": "الموافقة على الشروط"
+  },
+  "Contact applicant": {
+    "fr": "Contacter le candidat",
+    "ar": "التواصل مع صاحب الطلب",
+    "ma": "تواصل مع مول الطلب"
+  },
+  "Application status": {
+    "fr": "Statut de la candidature",
+    "ar": "حالة الطلب",
+    "ma": "حالة الطلب"
+  },
+  "Private notes": {
+    "fr": "Notes privées",
+    "ar": "ملاحظات خاصة",
+    "ma": "ملاحظات خاصة"
+  },
+  "Expiration in days (0 = no expiry)": {
+    "fr": "Expiration en jours (0 = sans expiration)",
+    "ar": "الصلاحية بالأيام (0 = بلا انتهاء)",
+    "ma": "الصلاحية بالأيام (0 = بلا نهاية)"
+  },
+  "Generating a new code revokes previous unused codes for this account.": {
+    "fr": "Un nouveau code révoque les anciens codes inutilisés de ce compte.",
+    "ar": "إصدار رمز جديد يلغي الرموز السابقة غير المستخدمة لهذا الحساب.",
+    "ma": "كود جديد كيلغي الأكواد القديمة اللي ما تستعملوش فهاد الحساب."
+  },
+  "Confirmed spending": {
+    "fr": "Dépenses confirmées",
+    "ar": "الإنفاق المؤكد",
+    "ma": "المصاريف المؤكدة"
+  },
+  "Purchase history": {
+    "fr": "Historique des achats",
+    "ar": "سجل المشتريات",
+    "ma": "تاريخ الشرايات"
+  },
+  "Redeemed": {
+    "fr": "Utilisé",
+    "ar": "مستخدم",
+    "ma": "مستعمل"
+  },
+  "Revoked": {
+    "fr": "Révoqué",
+    "ar": "ملغى",
+    "ma": "ملغي"
+  },
+  "Expired": {
+    "fr": "Expiré",
+    "ar": "منتهي الصلاحية",
+    "ma": "سالات الصلاحية"
+  },
+  "Unused": {
+    "fr": "Inutilisé",
+    "ar": "غير مستخدم",
+    "ma": "ما مستعملش"
+  },
+  "Expires": {
+    "fr": "Expiration",
+    "ar": "انتهاء الصلاحية",
+    "ma": "نهاية الصلاحية"
+  },
+  "Regular price": {
+    "fr": "Prix habituel",
+    "ar": "السعر العادي",
+    "ma": "الثمن العادي"
+  },
+  "Edit product": {
+    "fr": "Modifier le produit",
+    "ar": "تعديل المنتج",
+    "ma": "بدل المنتوج"
+  },
+  "Reseller price (MAD)": {
+    "fr": "Prix revendeur (MAD)",
+    "ar": "سعر الموزع (درهم)",
+    "ma": "ثمن الموزع (درهم)"
+  },
+  "Available for resellers": {
+    "fr": "Disponible pour les revendeurs",
+    "ar": "متاح للموزعين",
+    "ma": "متوفر للموزعين"
+  },
+  "Use a positive price no higher than the regular price. Empty prices cannot be enabled.": {
+    "fr": "Saisissez un prix positif inférieur ou égal au prix habituel. Un prix vide ne peut pas être activé.",
+    "ar": "استخدم سعرًا موجبًا لا يتجاوز السعر العادي. لا يمكن تفعيل سعر فارغ.",
+    "ma": "دخل ثمن موجب وما يفوتش الثمن العادي. ما يمكنش تفعّل ثمن خاوي."
+  },
+  "Payment received": {
+    "fr": "Paiement reçu",
+    "ar": "تم استلام الدفع",
+    "ma": "توصلنا بالخلاص"
+  },
+  "I have verified the payment status manually.": {
+    "fr": "J’ai vérifié manuellement le statut du paiement.",
+    "ar": "تحققت من حالة الدفع يدويًا.",
+    "ma": "تحققت من حالة الخلاص يدوياً."
+  },
+  "Enable reseller program": {
+    "fr": "Activer le programme revendeur",
+    "ar": "تفعيل برنامج الموزعين",
+    "ma": "فعّل برنامج الموزعين"
+  },
+  "Accept new applications": {
+    "fr": "Accepter les nouvelles candidatures",
+    "ar": "قبول طلبات جديدة",
+    "ma": "قبل طلبات جديدة"
+  },
+  "WhatsApp contact number": {
+    "fr": "Numéro WhatsApp de contact",
+    "ar": "رقم التواصل عبر واتساب",
+    "ma": "رقم التواصل فواتساب"
+  },
+  "Page title": {
+    "fr": "Titre de la page",
+    "ar": "عنوان الصفحة",
+    "ma": "عنوان الصفحة"
+  },
+  "Benefits (one per line)": {
+    "fr": "Avantages (un par ligne)",
+    "ar": "المزايا (واحدة في كل سطر)",
+    "ma": "المزايا (وحدة فكل سطر)"
+  },
+  "Application instructions": {
+    "fr": "Instructions de candidature",
+    "ar": "تعليمات التقديم",
+    "ma": "تعليمات الطلب"
+  },
+  "Application success message": {
+    "fr": "Message de confirmation de candidature",
+    "ar": "رسالة تأكيد تقديم الطلب",
+    "ma": "رسالة تأكيد الطلب"
+  },
+  "No matching records.": {
+    "fr": "Aucun résultat correspondant.",
+    "ar": "لا توجد سجلات مطابقة.",
+    "ma": "ما كايناش نتائج مطابقة."
+  },
+  "Copy this code now. It will not be displayed again.": {
+    "fr": "Copiez ce code maintenant. Il ne sera plus affiché.",
+    "ar": "انسخ هذا الرمز الآن. لن يُعرض مرة أخرى.",
+    "ma": "نسخ هاد الكود دابا. ما غاديش يبان مرة أخرى."
+  },
+  "Your reseller activation code": {
+    "fr": "Votre code d’activation revendeur",
+    "ar": "رمز تفعيل الموزع الخاص بك",
+    "ma": "كود تفعيل الموزع ديالك"
+  },
+  "Share on WhatsApp": {
+    "fr": "Partager sur WhatsApp",
+    "ar": "المشاركة عبر واتساب",
+    "ma": "شارك فواتساب"
+  },
+  "Generate activation code": {
+    "fr": "Générer un code d’activation",
+    "ar": "إنشاء رمز تفعيل",
+    "ma": "صايب كود التفعيل"
+  },
+  "Revoke unused code": {
+    "fr": "Révoquer le code inutilisé",
+    "ar": "إلغاء الرمز غير المستخدم",
+    "ma": "لغي الكود اللي ما مستعملش"
+  },
+  "Changes saved.": {
+    "fr": "Modifications enregistrées.",
+    "ar": "تم حفظ التغييرات.",
+    "ma": "تحفظو التغييرات."
+  },
+  "Could not save this change. Please try again.": {
+    "fr": "Impossible d’enregistrer. Veuillez réessayer.",
+    "ar": "تعذر حفظ التغيير. حاول مجددًا.",
+    "ma": "ما قدرناش نحفظو التغيير. عاود حاول."
+  },
+  "Check the required fields and accept the terms.": {
+    "fr": "Vérifiez les champs obligatoires et acceptez les conditions.",
+    "ar": "تحقق من الحقول المطلوبة ووافق على الشروط.",
+    "ma": "راجع الخانات الضرورية ووافق على الشروط."
+  },
+  "Too many attempts. Please try again later.": {
+    "fr": "Trop de tentatives. Réessayez plus tard.",
+    "ar": "محاولات كثيرة. حاول لاحقًا.",
+    "ma": "محاولات بزاف. عاود من بعد."
+  },
+  "Reseller access is not active.": {
+    "fr": "L’accès revendeur n’est pas actif.",
+    "ar": "وصول الموزع غير نشط.",
+    "ma": "ولوج الموزع ما مفعلش."
+  },
+  "This activation code is invalid or unavailable.": {
+    "fr": "Ce code d’activation est invalide ou indisponible.",
+    "ar": "رمز التفعيل غير صالح أو غير متاح.",
+    "ma": "كود التفعيل ما صالحش أو ما متوفرش."
+  },
+  "Reseller access activated.": {
+    "fr": "Accès revendeur activé.",
+    "ar": "تم تفعيل وصول الموزع.",
+    "ma": "تفعل ولوج الموزع."
+  },
+  "Review your selection and try again.": {
+    "fr": "Vérifiez votre sélection et réessayez.",
+    "ar": "راجع اختياراتك وحاول مجددًا.",
+    "ma": "راجع الاختيارات وعاود حاول."
+  },
+  "Prices changed. Refresh and review your selection before continuing.": {
+    "fr": "Les prix ont changé. Actualisez et vérifiez votre sélection avant de continuer.",
+    "ar": "تغيرت الأسعار. حدّث الصفحة وراجع اختياراتك قبل المتابعة.",
+    "ma": "تبدلو الأثمنة. حدّث الصفحة وراجع الاختيارات قبل ما تكمل."
+  },
+  "Draft saved. Review and send your message on WhatsApp.": {
+    "fr": "Brouillon enregistré. Vérifiez et envoyez votre message sur WhatsApp.",
+    "ar": "تم حفظ المسودة. راجع رسالتك وأرسلها عبر واتساب.",
+    "ma": "تحفظ الطلب. راجع الرسالة وصيفطها فواتساب."
+  },
+  "Reseller access or selected products are unavailable. Refresh and review your selection.": {
+    "fr": "L’accès revendeur ou les produits sélectionnés sont indisponibles. Actualisez et vérifiez votre sélection.",
+    "ar": "وصول الموزع أو المنتجات المختارة غير متاحة. حدّث الصفحة وراجع اختياراتك.",
+    "ma": "ولوج الموزع أو المنتوجات المختارة ما متوفرينش. حدّث الصفحة وراجع الاختيارات."
+  },
+  "Reseller order": {
+    "fr": "Commande revendeur",
+    "ar": "طلب موزع",
+    "ma": "طلب موزع"
+  },
+  "Invalid record.": {
+    "fr": "Enregistrement invalide.",
+    "ar": "سجل غير صالح.",
+    "ma": "السجل ما صالحش."
+  },
+  "Could not save. Check the fields, pricing and current record status.": {
+    "fr": "Enregistrement impossible. Vérifiez les champs, les prix et le statut actuel.",
+    "ar": "تعذر الحفظ. تحقق من الحقول والأسعار وحالة السجل.",
+    "ma": "ما تحفظش. راجع الخانات والأثمنة وحالة السجل."
+  },
+  "Preparing your order…": {
+    "fr": "Préparation de votre commande…",
+    "ar": "جارٍ تجهيز طلبك…",
+    "ma": "كنوجدو الطلب ديالك…"
+  },
+  "AI STORE": {
+    "fr": "AI STORE",
+    "ar": "AI STORE",
+    "ma": "AI STORE"
+  },
+  "How it works": {
+    "fr": "Comment cela fonctionne",
+    "ar": "كيف يعمل البرنامج",
+    "ma": "كيفاش كيخدم البرنامج"
+  },
+  "Your path to reseller access": {
+    "fr": "Votre parcours revendeur",
+    "ar": "خطوات الانضمام كموزع",
+    "ma": "الخطوات باش تولي موزع"
+  },
+  "Send your application on WhatsApp": {
+    "fr": "Envoyez votre candidature sur WhatsApp",
+    "ar": "أرسل طلبك عبر واتساب",
+    "ma": "صيفط الطلب ديالك فواتساب"
+  },
+  "Admin reviews and creates your code": {
+    "fr": "L’administrateur examine et crée votre code",
+    "ar": "يراجع المسؤول الطلب وينشئ رمزك",
+    "ma": "المسؤول كيراجع الطلب وكيصايب الكود"
+  },
+  "Redeem your code to activate": {
+    "fr": "Utilisez votre code pour activer l’accès",
+    "ar": "استخدم رمزك لتفعيل الوصول",
+    "ma": "استعمل الكود باش تفعّل الولوج"
+  },
+  "Already have an admin-issued code?": {
+    "fr": "Vous avez déjà un code fourni par l’administrateur ?",
+    "ar": "لديك رمز صادر عن المسؤول؟",
+    "ma": "عندك كود عطاه ليك المسؤول؟"
+  },
+  "Only the administrator can generate your activation code after reviewing your application.": {
+    "fr": "Seul l’administrateur peut générer votre code après examen de votre candidature.",
+    "ar": "المسؤول وحده يستطيع إنشاء رمز التفعيل بعد مراجعة طلبك.",
+    "ma": "غير المسؤول اللي يقدر يصايب كود التفعيل من بعد ما يراجع الطلب ديالك."
+  },
+  "Start here": {
+    "fr": "Commencez ici",
+    "ar": "ابدأ هنا",
+    "ma": "بدا من هنا"
+  },
+  "Complete this form to save your request and prepare a WhatsApp message. You must review and send it yourself.": {
+    "fr": "Remplissez ce formulaire pour enregistrer votre demande et préparer un message WhatsApp. Vérifiez-le et envoyez-le vous-même.",
+    "ar": "أكمل النموذج لحفظ طلبك وتجهيز رسالة واتساب. عليك مراجعتها وإرسالها بنفسك.",
+    "ma": "عمر هاد الفورم باش تحفظ الطلب وتوجد رسالة واتساب. خاصك تراجعها وتصيفطها براسك."
+  },
+  "Application reference": {
+    "fr": "Référence de candidature",
+    "ar": "مرجع الطلب",
+    "ma": "مرجع الطلب"
+  },
+  "Your application is ready to send": {
+    "fr": "Votre candidature est prête à être envoyée",
+    "ar": "طلبك جاهز للإرسال",
+    "ma": "الطلب ديالك واجد للتصيفاط"
+  },
+  "Nothing has been sent on WhatsApp yet. Open the message below, review it and press Send in WhatsApp.": {
+    "fr": "Aucun message WhatsApp n’a encore été envoyé. Ouvrez le message ci-dessous, vérifiez-le et appuyez sur Envoyer dans WhatsApp.",
+    "ar": "لم تُرسل أي رسالة عبر واتساب بعد. افتح الرسالة أدناه وراجعها ثم اضغط إرسال في واتساب.",
+    "ma": "ما تصيفطات حتى رسالة فواتساب باقي. حل الرسالة اللي لتحت وراجعها وضغط على إرسال فواتساب."
+  },
+  "Save and prepare WhatsApp": {
+    "fr": "Enregistrer et préparer WhatsApp",
+    "ar": "حفظ وتجهيز رسالة واتساب",
+    "ma": "حفظ ووجد رسالة واتساب"
+  },
+  "Reseller accounts": {
+    "fr": "Comptes revendeurs",
+    "ar": "حسابات الموزعين",
+    "ma": "حسابات الموزعين"
+  },
+  "Activated on": {
+    "fr": "Activé le",
+    "ar": "تاريخ التفعيل",
+    "ma": "تاريخ التفعيل"
+  },
+  "Reseller access is an extra capability. The original customer account is preserved.": {
+    "fr": "L’accès revendeur est une capacité supplémentaire. Le compte client d’origine est conservé.",
+    "ar": "وصول الموزع صلاحية إضافية. يُحفظ حساب العميل الأصلي.",
+    "ma": "ولوج الموزع صلاحية زايدة. الحساب الأصلي ديال الزبون كيبقى محفوظ."
+  },
+  "Choose SUSPENDED or REVOKED to turn off reseller prices and checkout immediately. Choose ACTIVE to restore access.": {
+    "fr": "Choisissez Suspendu ou Révoqué pour désactiver immédiatement les tarifs et commandes revendeurs. Choisissez Actif pour rétablir l’accès.",
+    "ar": "اختر معلّق أو ملغى لإيقاف أسعار وطلبات الموزع فورًا. اختر نشط لاستعادة الوصول.",
+    "ma": "ختار موقوف أو ملغي باش توقف أثمنة وطلبات الموزع فوراً. ختار مفعّل باش ترجع الولوج."
+  },
+  "Review applications, issue activation codes, and manage reseller access from this administration area.": {
+    "fr": "Examinez les candidatures, délivrez des codes d’activation et gérez les accès depuis cet espace administrateur.",
+    "ar": "راجع الطلبات وأصدر رموز التفعيل وأدر وصول الموزعين من مساحة الإدارة هذه.",
+    "ma": "راجع الطلبات وصايب أكواد التفعيل وسير ولوج الموزعين من هاد فضاء الإدارة."
+  },
+  "Your reseller access is disabled. Your customer account and order history remain available. Contact support for a review.": {
+    "fr": "Votre accès revendeur est désactivé. Votre compte client et votre historique restent accessibles. Contactez l’assistance pour un réexamen.",
+    "ar": "وصول الموزع معطّل. يبقى حساب العميل وسجل الطلبات متاحين. تواصل مع الدعم للمراجعة.",
+    "ma": "ولوج الموزع موقف. حساب الزبون وتاريخ الطلبات كيبقاو متوفرين. تواصل مع الدعم للمراجعة."
+  },
+  "Program management": {
+    "fr": "Gestion du programme",
+    "ar": "إدارة البرنامج",
+    "ma": "تسيير البرنامج"
+  },
+  "View reseller area": {
+    "fr": "Voir l’espace revendeur",
+    "ar": "عرض مساحة الموزعين",
+    "ma": "شوف فضاء الموزعين"
+  },
+  "Your program at a glance. Start with pending applications or manage existing access.": {
+    "fr": "Votre programme en un coup d’œil. Examinez les candidatures ou gérez les accès.",
+    "ar": "نظرة عامة على البرنامج. ابدأ بالطلبات المعلقة أو أدر الصلاحيات الحالية.",
+    "ma": "نظرة على البرنامج. بدا بالطلبات اللي كتسنى أو سيّر الولوج الحالي."
+  },
+  "Review the applicant, save your decision, then generate a code for an approved account.": {
+    "fr": "Examinez le candidat, enregistrez votre décision, puis générez un code pour le compte approuvé.",
+    "ar": "راجع مقدم الطلب واحفظ قرارك ثم أنشئ رمزًا للحساب الموافق عليه.",
+    "ma": "راجع مول الطلب وحفظ القرار، ومن بعد صايب كود للحساب المقبول."
+  },
+  "See who has reseller access and suspend, restore or revoke it without deleting customer accounts.": {
+    "fr": "Consultez les accès revendeurs et suspendez, rétablissez ou révoquez-les sans supprimer les comptes.",
+    "ar": "اطّلع على صلاحيات الموزعين وعلّقها أو استعدها أو ألغها دون حذف حسابات العملاء.",
+    "ma": "شوف شكون عندو ولوج الموزع ووقفو أو رجعو أو لغيه بلا ما تحذف حسابات الزبناء."
+  },
+  "Track issued codes here. To create a new code, open an approved application.": {
+    "fr": "Suivez les codes ici. Pour en créer un, ouvrez une candidature approuvée.",
+    "ar": "تابع الرموز الصادرة هنا. لإنشاء رمز جديد، افتح طلبًا موافقًا عليه.",
+    "ma": "تبع الأكواد هنا. باش تصايب كود جديد، حل طلب مقبول."
+  },
+  "Set private prices for selected products. Regular storefront prices remain independent.": {
+    "fr": "Définissez les tarifs privés. Les prix habituels restent indépendants.",
+    "ar": "حدد أسعارًا خاصة للمنتجات المختارة. تبقى أسعار المتجر العادية مستقلة.",
+    "ma": "حدد أثمنة خاصة للمنتوجات المختارة. أثمنة المتجر العادية كتبقى مستقلة."
+  },
+  "Review order snapshots and confirm only payments you have received externally.": {
+    "fr": "Examinez les commandes et confirmez uniquement les paiements reçus hors du site.",
+    "ar": "راجع سجلات الطلبات وأكّد فقط المدفوعات التي استلمتها خارج الموقع.",
+    "ma": "راجع الطلبات وأكد غير الخلاص اللي توصلتي به خارج الموقع."
+  },
+  "Manage availability, contact details and program content in all four languages.": {
+    "fr": "Gérez la disponibilité, les coordonnées et le contenu dans les quatre langues.",
+    "ar": "أدر التوفر وبيانات الاتصال ومحتوى البرنامج باللغات الأربع.",
+    "ma": "سيّر التوفر ومعلومات التواصل ومحتوى البرنامج باللغات الربعة."
+  },
+  "Review pending applications": {
+    "fr": "Examiner les candidatures en attente",
+    "ar": "مراجعة الطلبات المعلقة",
+    "ma": "راجع الطلبات اللي كتسنى"
+  },
+  "Manage reseller access": {
+    "fr": "Gérer les accès revendeurs",
+    "ar": "إدارة وصول الموزعين",
+    "ma": "سيّر ولوج الموزعين"
+  },
+  "Clear filters": {
+    "fr": "Effacer les filtres",
+    "ar": "مسح عوامل التصفية",
+    "ma": "حيّد الفلاتر"
+  },
+  "Results": {
+    "fr": "Résultats",
+    "ar": "النتائج",
+    "ma": "النتائج"
+  },
+  "Try another search or clear your filters.": {
+    "fr": "Essayez une autre recherche ou effacez les filtres.",
+    "ar": "جرّب بحثًا آخر أو امسح عوامل التصفية.",
+    "ma": "جرب بحث آخر أو حيّد الفلاتر."
+  },
+  "New records will appear here as your program grows.": {
+    "fr": "Les nouveaux enregistrements apparaîtront ici.",
+    "ar": "ستظهر السجلات الجديدة هنا مع نمو البرنامج.",
+    "ma": "السجلات الجديدة غادي تبان هنا مع تطور البرنامج."
+  },
+  "Review and decide": {
+    "fr": "Examiner et décider",
+    "ar": "المراجعة واتخاذ القرار",
+    "ma": "راجع وخد القرار"
+  },
+  "Issue a personal activation code": {
+    "fr": "Créer un code d’activation personnel",
+    "ar": "إصدار رمز تفعيل شخصي",
+    "ma": "صايب كود تفعيل شخصي"
+  },
+  "Access controls": {
+    "fr": "Contrôle des accès",
+    "ar": "إدارة الصلاحيات",
+    "ma": "تسيير الصلاحيات"
+  },
+  "Reseller pricing": {
+    "fr": "Tarifs revendeurs",
+    "ar": "أسعار الموزعين",
+    "ma": "أثمنة الموزعين"
+  },
+  "Payment verification": {
+    "fr": "Vérification du paiement",
+    "ar": "التحقق من الدفع",
+    "ma": "التحقق من الخلاص"
+  },
+  "Program configuration": {
+    "fr": "Configuration du programme",
+    "ar": "إعداد البرنامج",
+    "ma": "إعداد البرنامج"
+  },
+  "Code controls": {
+    "fr": "Gestion du code",
+    "ar": "إدارة الرمز",
+    "ma": "تسيير الكود"
+  },
+  "How to order": {
+    "fr": "Comment commander",
+    "ar": "كيفية الطلب",
+    "ma": "كيفاش تطلب"
+  },
+  "Digital products": {
+    "fr": "Produits numériques",
+    "ar": "المنتجات الرقمية",
+    "ma": "المنتجات الرقمية"
+  },
+  "Compare subscriptions, prices and durations. Confirm availability on WhatsApp.": {
+    "fr": "Comparez les abonnements, les prix et les durées. Confirmez la disponibilité sur WhatsApp.",
+    "ar": "قارن الاشتراكات والأسعار والمدد، وتأكد من التوفر عبر واتساب.",
+    "ma": "قارن الاشتراكات والأثمنة والمدة، وتأكد من التوفر فواتساب."
+  },
+  "Browse by category": {
+    "fr": "Parcourir par catégorie",
+    "ar": "تصفح حسب الفئة",
+    "ma": "قلب حسب الصنف"
+  },
+  "Choose a category to see its available products.": {
+    "fr": "Choisissez une catégorie pour voir les produits disponibles.",
+    "ar": "اختر فئة لعرض المنتجات المتاحة فيها.",
+    "ma": "ختار صنف باش تشوف المنتجات المتوفرة فيه."
+  },
+  "Review your products before continuing to checkout.": {
+    "fr": "Vérifiez vos produits avant de passer à la commande.",
+    "ar": "راجع منتجاتك قبل المتابعة إلى إتمام الطلب.",
+    "ma": "راجع المنتجات ديالك قبل ما تكمل الطلب."
+  },
+  "Answers about products, payment and ordering.": {
+    "fr": "Des réponses sur les produits, le paiement et les commandes.",
+    "ar": "إجابات عن المنتجات والدفع والطلبات.",
+    "ma": "أجوبة على المنتجات والخلاص والطلبات."
+  },
+  "Your cart is empty.": {
+    "fr": "Votre panier est vide.",
+    "ar": "سلتك فارغة.",
+    "ma": "السلة ديالك خاوية."
+  },
+  "Browse the catalog and add the products you need.": {
+    "fr": "Parcourez le catalogue et ajoutez les produits dont vous avez besoin.",
+    "ar": "تصفح الكتالوج وأضف المنتجات التي تحتاجها.",
+    "ma": "قلب فالكتالوغ وزيد المنتجات اللي محتاج."
+  },
+  "404": {
+    "fr": "404",
+    "ar": "404",
+    "ma": "404"
+  },
+  "Page not found.": {
+    "fr": "Page introuvable.",
+    "ar": "الصفحة غير موجودة.",
+    "ma": "هاد الصفحة ما كايناش."
+  },
+  "Something went wrong": {
+    "fr": "Une erreur est survenue",
+    "ar": "حدث خطأ",
+    "ma": "وقع شي خطأ"
+  },
+  "Please try again. If the problem continues, contact support.": {
+    "fr": "Réessayez. Si le problème persiste, contactez notre assistance.",
+    "ar": "يرجى المحاولة مجددًا. إذا استمرت المشكلة، تواصل مع الدعم.",
+    "ma": "عاود حاول. إلا بقا المشكل، تواصل مع الدعم."
+  },
+  "Store administration": {
+    "fr": "Administration de la boutique",
+    "ar": "إدارة المتجر",
+    "ma": "تسيير المتجر"
+  },
+  "Manage products, customers and orders.": {
+    "fr": "Gérez les produits, les clients et les commandes.",
+    "ar": "إدارة المنتجات والعملاء والطلبات.",
+    "ma": "سير المنتجات والزبناء والطلبات."
+  },
+  "Checking access…": {
+    "fr": "Vérification de l’accès…",
+    "ar": "جارٍ التحقق من صلاحية الوصول…",
+    "ma": "كنتحققو من صلاحية الدخول…"
   }
 }

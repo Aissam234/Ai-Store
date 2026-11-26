@@ -33,6 +33,9 @@ model User {
   updatedAt    DateTime  @updatedAt
   sessions     Session[]
   orders       Order[]
+  resellerMembership ResellerMembership?
+  resellerApplications ResellerApplication[]
+  resellerCodes ResellerCode[]
 }
 
 model GoogleChallenge {
@@ -97,6 +100,8 @@ model Product {
   apiCreditUsd    Int?
   activation      String? @db.VarChar(120)
   priceMinor      Int
+  resellerPriceMinor Int?
+  resellerEnabled Boolean @default(false)
   badge           String      @db.VarChar(40)
   featured        Boolean     @default(false)
   active          Boolean     @default(true)
@@ -121,6 +126,9 @@ model Order {
   userId         String
   user           User        @relation(fields: [userId], references: [id], onDelete: Restrict)
   status         OrderStatus @default(DRAFT)
+  reseller       Boolean @default(false)
+  paidAt         DateTime?
+  paymentMethod  String? @db.VarChar(40)
   currency       String      @default("MAD") @db.Char(3)
   totalMinor     Int
   customerName   String      @db.VarChar(161)
@@ -133,6 +141,85 @@ model Order {
 
   @@unique([userId, idempotencyKey])
   @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+enum ResellerStatus {
+  ACTIVE
+  SUSPENDED
+  REVOKED
+}
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model ResellerMembership {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  status ResellerStatus @default(ACTIVE)
+  activatedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  notes String @default("") @db.Text
+}
+
+model ResellerApplication {
+  id String @id @default(cuid())
+  reference String @unique @db.VarChar(40)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  name String @db.VarChar(100)
+  email String @db.VarChar(254)
+  phone String @db.VarChar(20)
+  location String @db.VarChar(120)
+  experience String @db.VarChar(2000)
+  channels String @db.VarChar(1000)
+  volume String @db.VarChar(100)
+  message String @db.VarChar(2000)
+  termsVersion String @db.Char(64)
+  termsAcceptedAt DateTime @default(now())
+  status ApplicationStatus @default(PENDING)
+  notes String @default("") @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  codes ResellerCode[]
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model ResellerCode {
+  id String @id @default(cuid())
+  hash String @unique @db.Char(64)
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  applicationId String
+  application ResellerApplication @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  expiresAt DateTime?
+  revokedAt DateTime?
+  redeemedAt DateTime?
+  redeemedBy String?
+  createdAt DateTime @default(now())
+  @@index([userId])
+}
+
+model ResellerSettings {
+  id String @id @default("program")
+  enabled Boolean @default(true)
+  applicationsEnabled Boolean @default(true)
+  content Json
+  whatsapp String @default("") @db.VarChar(15)
+  expiryDays Int @default(7)
+  updatedAt DateTime @updatedAt
+}
+
+model ResellerAudit {
+  id String @id @default(cuid())
+  actorId String
+  action String @db.VarChar(80)
+  targetId String @db.VarChar(128)
+  createdAt DateTime @default(now())
   @@index([createdAt])
 }
 

@@ -53,7 +53,7 @@ export async function adminUsers(page: number) {
   const db = getDb();
   const [rows, count] = await Promise.all([
     db.user.findMany({
-      select: { id: true, name: true, email: true, role: true, createdAt: true },
+      select: { id: true, name: true, email: true, role: true, createdAt: true, resellerMembership: { select: { status: true } } },
       orderBy: [{ createdAt: "desc" }, { id: "asc" }],
       take: PAGE_SIZE,
       skip: (page - 1) * PAGE_SIZE,

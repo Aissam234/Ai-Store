@@ -10,7 +10,7 @@ import { z } from "zod";
 import { readThemeImages } from "@/server/theme-images";
 
 function refreshCatalog() {
-  for (const path of ["/", "/products", "/categories", "/cart", "/checkout", "/admin", "/admin/products", "/admin/categories"]) revalidatePath(path);
+  for (const path of ["/", "/products", "/categories", "/cart", "/checkout", "/admin", "/admin/products", "/admin/categories", "/reseller", "/admin/resellers"]) revalidatePath(path);
   revalidatePath("/products/[slug]", "page");
 }
 function mutationError(error: unknown): ActionState {
@@ -27,9 +27,9 @@ export async function saveProduct(id: string | null, _previous: ActionState, for
   const values = Object.fromEntries(form);
   if (!values.slug) values.slug = String(values.name || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80) || `product-${crypto.randomUUID().slice(0, 8)}`;
   if (!values.fullDescription) values.fullDescription = values.description;
-  const parsed = productSchema.safeParse({ ...values, featured: form.get("featured") === "on", active: form.get("active") === "on" });
+  const parsed = productSchema.safeParse({ ...values, resellerEnabled: form.get("resellerEnabled") === "on", featured: form.get("featured") === "on", active: form.get("active") === "on" });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
-  const { price, oldPrice, released, categoryId, ...content } = parsed.data;
+  const { price, oldPrice, resellerPrice, released, categoryId, ...content } = parsed.data;
   try {
     let imageData: Uint8Array<ArrayBuffer> | null | undefined;
     const file = form.get("image");
@@ -37,7 +37,7 @@ export async function saveProduct(id: string | null, _previous: ActionState, for
       try { imageData = await normalizeProductImage(file); } catch { return { error: "Choose a valid JPEG, PNG or WebP image up to 3 MB (maximum 25 megapixels)." }; }
     } else if (form.get("removeImage") === "on") imageData = null;
     const themeImages = await readThemeImages(form);
-    const data = { ...content, ...themeImages, ...(imageData !== undefined ? { imageData, hasImage: imageData !== null } : {}), oldPriceMinor: oldPrice, priceMinor: price, releasedAt: new Date(`${released}T00:00:00.000Z`), category: { connect: { id: categoryId } } };
+    const data = { ...content, ...themeImages, ...(imageData !== undefined ? { imageData, hasImage: imageData !== null } : {}), resellerPriceMinor: resellerPrice, oldPriceMinor: oldPrice, priceMinor: price, releasedAt: new Date(`${released}T00:00:00.000Z`), category: { connect: { id: categoryId } } };
     if (id) await getDb().product.update({ where: { id }, data, select: { id: true } });
     else await getDb().product.create({ data, select: { id: true } });
   } catch (error) { if (error instanceof Error && error.message === "Invalid theme image") return { error: "Choose valid JPEG, PNG or WebP theme images up to 3 MB each (maximum 25 megapixels)." }; return mutationError(error); }

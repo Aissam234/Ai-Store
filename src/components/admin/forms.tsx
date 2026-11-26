@@ -11,6 +11,7 @@ import type { ProductTranslations } from "@/i18n/config";
 import { locales, localeLabels, htmlLanguage, direction } from "@/i18n/config";
 export type ProductFormValue = ProductTranslations & {
   durationMonths?: number | null; apiCreditUsd?: number | null; activation?: string | null;
+  resellerPrice?: string; resellerEnabled?: boolean;
   oldPrice?: string; imageUrl?: string; imageDarkUrl?: string; imageLightUrl?: string;
   id: string; name: string; slug: string; categoryId: string; description: string;
   fullDescription: string; price: string; badge: string; featured: boolean; active: boolean;
@@ -37,6 +38,7 @@ export function ProductForm({ product, categories }: { product?: ProductFormValu
     <div className="editor-section-heading"><span>02 / PRODUCT</span><h2>Name, pricing & visibility</h2><p>Set the details customers see on your product card.</p></div>
     <div className="form-row"><label>Product name<input name="name" defaultValue={product?.name} required minLength={2} maxLength={120}/></label><label>URL slug<input name="slug" defaultValue={product?.slug} placeholder="Generated from name" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={100}/></label></div>
     <div className="form-row"><label>Category<select name="categoryId" defaultValue={product?.categoryId || categories[0]?.id} required>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label><label>Price in MAD<input name="price" inputMode="decimal" defaultValue={product?.price} required placeholder="490.00" pattern="(0|[1-9][0-9]{0,5})(\.[0-9]{1,2})?"/></label></div>
+    <div className="form-row"><label>Reseller price in MAD (optional)<input name="resellerPrice" inputMode="decimal" defaultValue={product?.resellerPrice} pattern="(0|[1-9][0-9]{0,5})(\.[0-9]{1,2})?"/></label><label className="checkbox-row"><input name="resellerEnabled" type="checkbox" defaultChecked={product?.resellerEnabled}/> Available for resellers</label></div>
     <div className="form-row"><label>Duration (months, optional)<input name="durationMonths" type="number" min="1" max="1200" step="1" defaultValue={product?.durationMonths ?? ""}/><span className="muted">12 months = 1 year; 36 months = 3 years</span></label><label>API package value (USD, optional)<input name="apiCreditUsd" type="number" min="1" max="1000000" step="1" defaultValue={product?.apiCreditUsd ?? ""}/></label></div>
     <label>Activation (optional)<input name="activation" maxLength={120} defaultValue={product?.activation ?? ""} placeholder="Via invitation"/></label>
     <label>Short description<textarea name="description" defaultValue={product?.description} required minLength={10} maxLength={500} rows={3}/></label>

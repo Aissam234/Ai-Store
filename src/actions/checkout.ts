@@ -21,7 +21,8 @@ export async function createCheckoutDraft(input: unknown): Promise<CheckoutResul
     const unique = { userId_idempotencyKey: { userId: user.id, idempotencyKey: data.idempotencyKey } };
     const result = await db.$transaction(async tx => {
       const previous = await tx.order.findUnique({ where: unique });
-      if (previous) return previous;
+      if (previous && !previous.reseller) return previous;
+      if (previous) throw new Error("Wrong order type");
       const products = await tx.product.findMany({ where: { id: { in: data.ids }, active: true }, select: { id: true, name: true, slug: true, priceMinor: true, active: true } });
       const { totalMinor, items } = calculateOrder(data.ids, products);
       return tx.order.create({ data: {
@@ -35,7 +36,7 @@ export async function createCheckoutDraft(input: unknown): Promise<CheckoutResul
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && ["P2002", "P2034"].includes(error.code)) {
       const previous = await getDb().order.findUnique({ where: { userId_idempotencyKey: { userId: user.id, idempotencyKey: data.idempotencyKey } } });
-      if (previous) return { orderId: previous.id, totalMinor: previous.totalMinor, currency: previous.currency };
+      if (previous && !previous.reseller) return { orderId: previous.id, totalMinor: previous.totalMinor, currency: previous.currency };
     }
     return { error: "Could not save this draft. A product may have changed or become unavailable. Refresh your cart and try again. No payment was taken." };
   }
@@ -45,7 +46,7 @@ export async function resumeDraft(id: string) {
   const user = await getCurrentUser();
   if (!user || !idSchema.safeParse(id).success) return null;
   const draft = await getDb().order.findFirst({
-    where: { id, userId: user.id, status: "DRAFT" },
+    where: { id, userId: user.id, status: "DRAFT", reseller: false, paidAt: null },
     select: { items: { select: { product: { select: { id: true, active: true } } } } },
   });
   if (!draft) return null;
@@ -56,7 +57,7 @@ export async function resumeDraft(id: string) {
 export async function deleteDraft(id: string) {
   const user = await getCurrentUser();
   if (!user || !idSchema.safeParse(id).success) return false;
-  const result = await getDb().order.deleteMany({ where: { id, userId: user.id, status: "DRAFT" } });
+  const result = await getDb().order.deleteMany({ where: { id, userId: user.id, status: "DRAFT", reseller: false, paidAt: null } });
   revalidatePath("/account");
   revalidatePath("/admin/orders");
   return result.count === 1;

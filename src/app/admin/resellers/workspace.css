@@ -1,0 +1,61 @@
+.reseller-admin{--rs-accent:var(--accent,#ed234b)}
+.reseller-workspace-header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
+.reseller-workspace-header h1{font-size:clamp(30px,4vw,46px);margin-block:10px 12px}
+.reseller-workspace-header p{max-width:640px}
+.reseller-workspace-header>.button{flex-shrink:0}
+.reseller-workspace-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.reseller-workspace-content{min-width:0}
+.reseller-admin .reseller-admin-tabs{display:grid;gap:6px;margin:0;padding:10px;background:var(--glass);border:1px solid var(--border);border-radius:18px}
+.reseller-admin .reseller-admin-tabs a{display:flex;align-items:center;gap:12px;min-height:48px;border:1px solid transparent;border-radius:11px;font-size:13px;line-height:1.5;padding:12px;color:var(--muted)}
+.reseller-admin .reseller-admin-tabs svg{width:18px;height:18px;flex-shrink:0}
+.reseller-admin .reseller-admin-tabs a:hover{background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--foreground)}
+.reseller-admin .reseller-admin-tabs a[aria-current=page]{color:var(--foreground);background:color-mix(in srgb,var(--rs-accent) 13%,var(--surface));border-color:color-mix(in srgb,var(--rs-accent) 40%,var(--border));box-shadow:inset 3px 0 var(--rs-accent)}
+[dir=rtl] .reseller-admin .reseller-admin-tabs a[aria-current=page]{box-shadow:inset -3px 0 var(--rs-accent)}
+.reseller-section-header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.reseller-section-header h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.reseller-section-header p{font-size:14px;max-width:620px}
+.reseller-admin .reseller-filter-bar{display:flex;align-items:end;flex-wrap:wrap;gap:14px;padding:18px;margin-bottom:24px;border:1px solid var(--border);border-radius:15px;background:var(--glass)}
+.reseller-filter-bar label{flex:1 1 180px;min-width:0}
+.reseller-filter-bar label:has(select){flex:0 1 180px}
+.reseller-result-count{width:100%;font-size:12px;color:var(--muted)}
+.reseller-admin .reseller-admin-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.reseller-admin-grid .panel{font-size:12px;line-height:1.5;padding:20px!important;min-width:0}
+.reseller-admin-grid strong{margin-top:14px;font-size:clamp(22px,2.4vw,32px);color:var(--foreground);letter-spacing:-.03em}
+.reseller-quick-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.reseller-quick-actions .button{flex:1 1 190px;justify-content:space-between;text-align:start}
+.reseller-admin .admin-stack{gap:22px}
+.reseller-admin .admin-stack>.panel{padding:clamp(20px,3vw,32px);border-radius:18px;background:color-mix(in srgb,var(--surface) 86%,transparent)}
+.reseller-admin .admin-stack>.panel>h2{font-size:clamp(20px,2.2vw,28px);line-height:1.35;margin-bottom:10px}
+.reseller-admin .admin-stack>.panel>p{margin-block:10px;font-size:14px}
+.reseller-record-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:14px}
+.reseller-admin .badge{padding:6px 10px;border-radius:8px;letter-spacing:.02em;line-height:1.4}
+.reseller-admin .badge[data-status=ACTIVE],.reseller-admin .badge[data-status=APPROVED]{border-color:var(--rs-accent);color:var(--foreground)}
+.reseller-admin .badge[data-status=REVOKED],.reseller-admin .badge[data-status=SUSPENDED]{color:var(--muted);border-style:dashed}
+.reseller-admin details{padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--surface) 65%,transparent)}
+.reseller-admin summary{cursor:pointer;font-size:14px;font-weight:600;min-height:24px}
+.reseller-admin details[open]>summary{margin-bottom:16px}
+.reseller-admin details p{margin-block:10px;font-size:13px}
+.reseller-admin .reseller-operation{margin-top:24px;padding-top:24px;border-top:1px solid var(--border)}
+.reseller-operation-title h3{font-size:16px;letter-spacing:-.015em}
+.reseller-admin .reseller-operation-code{padding:22px;border:1px solid color-mix(in srgb,var(--rs-accent) 40%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--rs-accent) 5%,var(--surface))}
+.reseller-admin .reseller-operation-settings{margin-top:0;padding-top:0;border-top:0}
+.reseller-operation-footer{display:flex;justify-content:flex-end}
+.reseller-admin .reseller-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.reseller-fields>p,.reseller-fields>details,.reseller-fields>.checkbox-row,.reseller-fields>label:has(textarea){grid-column:1/-1}
+.reseller-fields label{font-size:13px;gap:8px;min-width:0}
+.reseller-fields input,.reseller-fields select,.reseller-fields textarea{width:100%;min-width:0;min-height:46px}
+.reseller-fields input[type=checkbox]{width:18px;min-height:18px;flex-shrink:0}
+.reseller-fields details label{display:grid;margin-top:18px}
+.reseller-issued-code{padding:20px;border:1px solid var(--rs-accent);border-radius:12px;background:var(--surface)}
+.reseller-issued-code input{font-family:monospace;margin-block:16px;font-size:14px}
+.reseller-issued-code .button{margin-inline-end:10px;margin-bottom:10px}
+.reseller-pagination{display:flex;align-items:center;gap:16px;margin-block:24px}
+.reseller-empty{text-align:center;padding:48px 24px!important}
+.reseller-empty>svg{width:30px;height:30px;color:var(--rs-accent);margin-bottom:18px}
+.reseller-empty h3{margin-bottom:12px}
+.reseller-admin .button{white-space:normal}
+.reseller-admin .reseller-workspace-header,.reseller-admin .reseller-section-header{padding:24px;border:1px solid var(--border);border-radius:18px;background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:inset 0 1px var(--reflection);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.reseller-admin .reseller-admin-tabs,.reseller-admin .reseller-filter-bar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@media(max-width:1100px){.reseller-workspace-layout{grid-template-columns:190px minmax(0,1fr);gap:20px}.reseller-admin .reseller-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reseller-section-header{align-items:flex-start;flex-direction:column}}
+@media(max-width:760px){.reseller-workspace-layout{display:block}.reseller-admin .reseller-admin-tabs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:26px}.reseller-workspace-header{align-items:flex-start;flex-direction:column}.reseller-admin .reseller-fields{grid-template-columns:minmax(0,1fr)}.reseller-operation-footer .button{width:100%}.reseller-filter-bar .button{flex:1}.reseller-admin .reseller-operation-code{padding:16px}.reseller-admin .reseller-admin-tabs a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.reseller-admin *{scroll-behavior:auto;transition:none}}

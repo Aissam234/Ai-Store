@@ -47,14 +47,14 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: intro-reflection 4s ease-in-out infinite;
+      animation: intro-reflection 10s ease-in-out infinite;
     }
   }
 }
-/* The reflection travels for 3.5 seconds, then rests for half a second. */
+/* A brief reflection followed by a quiet pause keeps headings readable. */
 @keyframes intro-reflection {
   from { background-position: 100% center; }
-  87.5%, to { background-position: 0% center; }
+  35%, to { background-position: 0% center; }
 }
 
 .customer-ui .intro-shine-accent {

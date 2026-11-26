@@ -6,7 +6,7 @@ import { getProducts } from "@/server/catalog";
 import { PageIntro } from "@/components/ui";
 import { CartContent } from "@/components/cart-content";
 export async function generateMetadata() { return pageMetadata("Your cart"); }
-export default function CartPage() { return <div className="container page-space"><PageIntro eyebrow="YOUR TOOLKIT" title="A few good choices."><T text="Your next project is already looking promising."/></PageIntro><Suspense fallback={<CartSkeleton/>}><PendingCart/></Suspense></div>; }
+export default function CartPage() { return <div className="container page-space"><PageIntro eyebrow="YOUR TOOLKIT" title="Your cart"><T text="Review your products before continuing to checkout."/></PageIntro><Suspense fallback={<CartSkeleton/>}><PendingCart/></Suspense></div>; }
 
 
 async function PendingCart() { return <CartContent catalog={await getProducts()}/>; }

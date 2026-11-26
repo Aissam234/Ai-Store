@@ -14,6 +14,8 @@ export const priceSchema = z.string().regex(/^(0|[1-9]\d{0,5})(\.\d{1,2})?$/, "E
   .transform(value => { const [whole, fraction = ""] = value.split("."); return Number(whole) * 100 + Number(fraction.padEnd(2, "0")); });
 const optionalPositiveInteger = (max: number) => z.preprocess(value => value === "" || value === undefined || value === null ? null : typeof value === "string" && /^\d+$/.test(value) ? Number(value) : value, z.number().int().positive().max(max).nullable());
 export const productSchema = z.object({
+  resellerEnabled: z.boolean().default(false),
+  resellerPrice: z.union([z.literal(""), priceSchema]).optional().transform(v => typeof v === "number" ? v : null),
   durationMonths: optionalPositiveInteger(1200), apiCreditUsd: optionalPositiveInteger(1000000),
   activation: z.string().trim().max(120).nullish().transform(value => value || null),
   nameEn: z.string().trim().max(120).optional().transform(value => value === undefined ? undefined : value || null),
@@ -34,7 +36,7 @@ export const productSchema = z.object({
   color: z.enum(["mint", "violet", "peach", "blue"]), format: z.string().trim().min(1).max(80),
   features: z.string().max(5000).transform(value => value.split(/\r?\n/).map(line => line.trim()).filter(Boolean))
     .pipe(z.array(z.string().min(1).max(300)).max(20)),
-}).refine(value => value.oldPrice === null || value.oldPrice > value.price, { message: "Old price must be higher than the current price.", path: ["oldPrice"] });
+}).refine(v => (v.resellerPrice === null ? !v.resellerEnabled : v.resellerPrice > 0 && v.resellerPrice <= v.price), { message: "Reseller price must be positive, configured when enabled, and no higher than the regular price.", path: ["resellerPrice"] }).refine(value => value.oldPrice === null || value.oldPrice > value.price, { message: "Old price must be higher than the current price.", path: ["oldPrice"] });
 export const checkoutSchema = z.object({
   ids: z.array(idSchema).min(1, "Your cart is empty.").max(50).refine(ids => new Set(ids).size === ids.length, "Only one license per product is allowed."),
   firstName: z.string().trim().min(1).max(80), lastName: z.string().trim().min(1).max(80),

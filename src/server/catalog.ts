@@ -6,7 +6,7 @@ import type { Product, Category } from "@/types/catalog";
 import { getDb } from "./db";
 
 type Row = Prisma.ProductGetPayload<{ include: { category: true }; omit: { imageData: true, imageDarkData: true, imageLightData: true } }>;
-function toProduct(row: Row): Product {
+export function toProduct(row: Row): Product {
   return {
     nameEn: row.nameEn, nameFr: row.nameFr, nameAr: row.nameAr, nameMa: row.nameMa, descriptionEn: row.descriptionEn, descriptionFr: row.descriptionFr, descriptionAr: row.descriptionAr, descriptionMa: row.descriptionMa,
     id: row.id, slug: row.slug, name: row.name, category: row.category.name,

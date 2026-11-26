@@ -17,13 +17,16 @@ function MethodImage({ method }: { method: PaymentMethod }) {
     : <span>{method.id === "other" ? "…" : method.name.split(" ").map(word => word[0]).join("").slice(0, 3)}</span>}</span>;
 }
 
-export function PaymentOrderButton({ products, className = "button primary" }: { products: Product[]; className?: string }) {
+export function PaymentOrderButton({ products, className = "button primary", prepareOrder }: { products: Product[]; className?: string; prepareOrder?: (payment: string) => Promise<{error?:string;url?:string}> }) {
   const { locale, t } = useLocale();
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useId();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState("");
   const [notice, setNotice] = useState("");
+  const [processing, setProcessing] = useState(false);
+  const submitting = useRef(false);
+  async function prepare(payment: string) { if (!prepareOrder || submitting.current) return; submitting.current = true; setProcessing(true); setNotice(""); try { const result = await prepareOrder(payment); if (result.error) setNotice(t(result.error)); else if (result.url) window.location.assign(result.url); } catch { setNotice(t("Could not save this change. Please try again.")); } finally { submitting.current = false; setProcessing(false); } }
   const methods = availablePaymentMethods();
   const method = methods.find(item => item.id === selected);
   useEffect(() => {
@@ -47,7 +50,7 @@ export function PaymentOrderButton({ products, className = "button primary" }: {
       <div className="payment-methods" role="group" aria-label={t("Payment method")}>{methods.map(item => <button type="button" key={item.id} className="payment-method" aria-pressed={selected === item.id} onClick={() => { setSelected(item.id); setNotice(""); }}><MethodImage method={item}/><span><strong><bdi>{t(item.name)}</bdi></strong><small>{t(item.description)}</small></span><span className="payment-check" aria-hidden="true">{selected === item.id ? "✓" : ""}</span></button>)}</div>
       {!methods.length && <p role="status">{t("Payment methods are temporarily unavailable. Please contact support.")}</p>}
       {method && <section className="payment-instructions" aria-label={t(method.name)}><h3><bdi>{t(method.name)}</bdi></h3><p>{t(method.instructions)}</p><div className="payment-values">{method.details.map((detail, index) => <div key={index}><label htmlFor={`${heading}-${index}`}>{t(detail.label)}</label>{detail.value ? <div className="payment-copy"><input id={`${heading}-${index}`} dir="auto" readOnly value={detail.value} onFocus={event => event.target.select()}/><button type="button" className="button secondary" aria-label={`${t("Copy")}: ${t(detail.label)}`} onClick={() => copy(detail.value)}>{t("Copy")}</button></div> : <p className="small">{t("Not configured — request details on WhatsApp.")}</p>}</div>)}</div><p className="small" role="status">{notice}</p></section>}
-      <div className="payment-footer">{method ? <a className="button primary" href={whatsappOrderUrl(products, locale, method.name)} target="_blank" rel="noopener noreferrer">{t("Continue on WhatsApp")} <Icon name="arrow"/></a> : <button className="button primary" disabled>{t("Select a payment method to continue")}</button>}</div>
+      <div className="payment-footer">{method && prepareOrder ? <button className="button primary" disabled={processing} onClick={() => prepare(method.id)}>{t(processing ? "Preparing your order…" : "Continue on WhatsApp")}</button> : method ? <a className="button primary" href={whatsappOrderUrl(products, locale, method.name)} target="_blank" rel="noopener noreferrer">{t("Continue on WhatsApp")} <Icon name="arrow"/></a> : <button className="button primary" disabled>{t("Select a payment method to continue")}</button>}</div>
     </dialog>}
   </>;
 }

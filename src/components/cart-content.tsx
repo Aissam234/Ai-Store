@@ -25,7 +25,7 @@ export function CartContent({ catalog: sourceCatalog, checkout = false }: { cata
   const total = estimatedMinor / 100;
 
   if (!cart.ready) return <CartSkeleton/>;
-  if (!cart.ids.length) return <div className="empty-state"><span>▢</span><h2><T text="A little room for possibility."/></h2><p><T text="Your cart is empty. Discover a useful tool for your next project."/></p><Link href="/products" className="button primary"><T text="Explore the collection"/> <Icon name="arrow"/></Link></div>;
+  if (!cart.ids.length) return <div className="empty-state"><span>▢</span><h2><T text="Your cart is empty."/></h2><p><T text="Browse the catalog and add the products you need."/></p><Link href="/products" className="button primary"><T text="Explore the collection"/> <Icon name="arrow"/></Link></div>;
   return <>
     <p role="status" className="small">{t(cart.notice)}</p>
     {!!missing.length && <div className="preview-notice missing-items"><strong><T text="Some products are no longer available."/></strong><p><T text="Remove them before continuing. Unavailable items are excluded from the estimate."/></p><ul>{missing.map(id => <li key={id}><span><T text="Unavailable product"/></span><button className="text-button" onClick={() => cart.remove(id)}><T text="Remove unavailable item"/></button></li>)}</ul></div>}

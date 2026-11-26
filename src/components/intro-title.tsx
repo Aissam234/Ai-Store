@@ -4,10 +4,7 @@ import type { Locale } from "@/i18n/config";
 
 // Accent a complete phrase in the existing translation. Counts are in reading order.
 const phraseLengths: Record<string, Record<Locale, number>> = {
-  "Tools for your next chapter.": { en: 2, fr: 2, ar: 2, ma: 2 },
   "Good questions. Straight answers.": { en: 2, fr: 3, ar: 2, ma: 2 },
-  "One step closer to what’s next.": { en: 2, fr: 2, ar: 1, ma: 2 },
-  "A few good choices.": { en: 2, fr: 2, ar: 1, ma: 1 },
   "Create your account": { en: 2, fr: 2, ar: 1, ma: 1 },
 };
 
