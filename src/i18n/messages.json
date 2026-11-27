@@ -3223,5 +3223,10 @@
     "fr": "Vérification de l’accès…",
     "ar": "جارٍ التحقق من صلاحية الوصول…",
     "ma": "كنتحققو من صلاحية الدخول…"
+  },
+  "Invitation to your personal Gmail": {
+    "fr": "Invitation sur votre Gmail personnel",
+    "ar": "دعوة إلى حساب Gmail الشخصي",
+    "ma": "دعوة للحساب الشخصي ديالك فـ Gmail"
   }
 }
