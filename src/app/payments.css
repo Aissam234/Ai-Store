@@ -1,6 +1,6 @@
 .payment-dialog { width: min(680px,calc(100% - 24px)); max-height: calc(100dvh - 32px); margin: auto; padding: 28px; color: var(--text-primary); border-radius: 24px; overflow-y: auto; overscroll-behavior: contain; text-align: start; }
-.customer-ui .payment-dialog { background: var(--material-menu); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-.payment-dialog::backdrop { background: #0009; }
+.customer-ui dialog.payment-dialog[open] { background: linear-gradient(145deg,var(--material-reflection),transparent 40%,var(--material-light)),color-mix(in srgb, var(--surface) 80%, var(--material-menu)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.payment-dialog::backdrop { background: #08050a99; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .payment-dialog[open] { animation: payment-enter 220ms ease-out; }
 .payment-heading { display:flex; align-items:start; justify-content:space-between; gap:16px; margin-bottom:14px; }
 .payment-heading h2 { font-size:clamp(23px,4vw,32px); margin-top:8px; }
@@ -14,6 +14,7 @@
 .payment-method strong,.payment-method small { display:block; }
 .payment-method small { margin-top:4px; color:var(--text-secondary); font-size:12px; line-height:1.5; }
 .payment-logo { width:42px; height:42px; flex-shrink:0; display:grid; place-items:center; border:1px solid var(--material-edge); border-radius:12px; font-size:13px; font-weight:700; }
+.payment-logo { background: var(--surface-gradient),var(--surface); box-shadow: inset 0 1px var(--material-highlight),0 3px 6px #18001418; }
 .payment-logo img { width:100%; height:100%; object-fit:contain; border-radius:10px; }
 .payment-check { margin-inline-start:auto; color:var(--red); min-width:14px; }
 .payment-instructions { margin-top:20px; padding:18px; border:1px solid var(--material-edge); border-radius:16px; }

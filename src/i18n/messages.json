@@ -1,4 +1,34 @@
 {
+  "Drag to rotate": {
+    "fr": "Faites glisser pour tourner",
+    "ar": "اسحب للتدوير",
+    "ma": "جرّ باش تدوّر"
+  },
+  "Ruby red": {
+    "fr": "Rouge rubis",
+    "ar": "أحمر ياقوتي",
+    "ma": "حمر ياقوتي"
+  },
+  "Polished silver": {
+    "fr": "Argent poli",
+    "ar": "فضي مصقول",
+    "ma": "فضّي لامع"
+  },
+  "Black carbon": {
+    "fr": "Noir carbone",
+    "ar": "أسود كربوني",
+    "ma": "كحل كاربون"
+  },
+  "Choose lighting": {
+    "fr": "Choisir l’éclairage",
+    "ar": "اختر لون الإضاءة",
+    "ma": "اختار لون الضو"
+  },
+  "Scroll to explore": {
+    "fr": "Défiler pour explorer",
+    "ar": "مرّر لاستكشاف المنتجات",
+    "ma": "هبط باش تشوف المنتجات"
+  },
   "Link your Google account": {
     "fr": "Associer votre compte Google",
     "ar": "اربط حسابك على Google",

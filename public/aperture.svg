@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="metal" x2="1" y2=".25">
+      <stop stop-color="#101117"/><stop offset=".25" stop-color="#767e8a"/>
+      <stop offset=".3" stop-color="#16171b"/><stop offset=".6" stop-color="#08080b"/>
+      <stop offset=".9" stop-color="#513336"/><stop offset="1" stop-color="#ed182c"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#f20821"/><stop offset=".19" stop-color="#fff"/><stop offset=".3" stop-color="#67101d"/>
+      <stop offset=".7" stop-color="#251e20"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#c40021"/>
+    </linearGradient>
+    <g id="blade">
+      <path d="M400 25Q367 119 462 187L479 192Q393 132 429 27Z" fill="url(#metal)" stroke="#070709" stroke-width="2"/>
+      <path d="M403 30Q371 120 462 183" stroke="#e1c9c6" stroke-width="1" fill="none"/>
+    </g>
+    <g id="sector">
+      <use href="#blade" transform="rotate(0 400 400)"/>
+      <use href="#blade" transform="rotate(5 400 400)"/>
+      <use href="#blade" transform="rotate(10 400 400)"/>
+      <use href="#blade" transform="rotate(15 400 400)"/>
+      <use href="#blade" transform="rotate(20 400 400)"/>
+      <use href="#blade" transform="rotate(25 400 400)"/>
+      <use href="#blade" transform="rotate(30 400 400)"/>
+      <use href="#blade" transform="rotate(35 400 400)"/>
+      <use href="#blade" transform="rotate(40 400 400)"/>
+    </g>
+  </defs>
+  <circle cx="400" cy="400" r="298" fill="none" stroke="#101014" stroke-width="164"/>
+  <use href="#sector" transform="rotate(0 400 400)"/>
+  <use href="#sector" transform="rotate(45 400 400)"/>
+  <use href="#sector" transform="rotate(90 400 400)"/>
+  <use href="#sector" transform="rotate(135 400 400)"/>
+  <use href="#sector" transform="rotate(180 400 400)"/>
+  <use href="#sector" transform="rotate(225 400 400)"/>
+  <use href="#sector" transform="rotate(270 400 400)"/>
+  <use href="#sector" transform="rotate(315 400 400)"/>
+  <g fill="none" cx="400" cy="400" stroke="url(#edge)">
+    <circle cx="400" cy="400" r="372" stroke-width="8"/>
+    <circle cx="400" cy="400" r="362" stroke-width="2" stroke="#ff3a40"/>
+    <circle cx="400" cy="400" r="351" stroke-dasharray="2 8" stroke-width="9"/>
+    <circle cx="400" cy="400" r="243" stroke-width="7"/>
+    <circle cx="400" cy="400" r="232" stroke-width="2" stroke="#ff2332"/>
+    <circle cx="400" cy="400" r="220" stroke-width="12"/>
+  </g>
+</svg>
