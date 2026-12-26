@@ -222,13 +222,15 @@ html[data-store-theme="light"] .cinema {
   pointer-events: none;
 }
 /* The lens has a machined outer rim and independently rotating blades. */
-@media (prefers-reduced-motion:no-preference) and (min-height:560px) {
-  @supports (mask-image:radial-gradient(black,transparent)) {
-    .cinema { height: 205svh; margin-bottom: -100svh; }
-    .cinema[data-phase=zoom] .cinema-frame {
+@media (prefers-reduced-motion:no-preference) and (min-height:320px) {
+  @supports (mask-image:radial-gradient(black,transparent)) or (-webkit-mask-image:radial-gradient(black,transparent)) {
+    .cinema { height: 365svh; margin-bottom: -100svh; }
+    .cinema-frame[data-closeup] .cinema-world { visibility: hidden; }
+    .cinema-frame[data-opening] {
+      -webkit-mask-image: radial-gradient(circle at center, transparent calc(var(--radius) - 2px), black var(--radius));
       mask-image: radial-gradient(circle at center, transparent calc(var(--radius) - 2px), black var(--radius));
     }
-    .cinema[data-phase=zoom] .iris {
+    .cinema-frame[data-lens] .iris {
       display: block;
       position: absolute;
       left: 50%;
@@ -265,7 +267,7 @@ html[data-store-theme="light"] .cinema {
   @keyframes eye-light { from { opacity:.23 } to { opacity:.68 } }
   @keyframes enter-cue { 0%,100% { opacity:.25 } 50% { transform: translateY(9px); opacity:1 } }
 }
-@media (prefers-reduced-motion:reduce), (max-height:559px) {
+@media (prefers-reduced-motion:reduce), (max-height:319px) {
   .cinema[data-phase] .cinema-frame { visibility: visible; pointer-events: auto; }
   .panther img, .finishes button { transition: none; }
 }
@@ -307,6 +309,7 @@ html[data-store-theme="light"] .cinema {
 @media (max-height:700px) and (max-width:850px), (max-height:559px) {
   .cinema-type { top: 90px; }
   .panther { width: min(100vw,64svh); top: 23%; }
+  .cinema, .cinema-frame { min-height: 320px; }
   .customer-ui .cinema-enter { display: none; }
   .cinema-controls { bottom: 18px; gap: 10px; }
   .cinema-links { margin-top: 10px; }
@@ -316,7 +319,6 @@ html[data-store-theme="light"] .cinema {
   .customer-ui .cinema-links a { font-size: 12px; }
 }
 @media (max-height:559px) and (min-width:560px) {
-  .cinema, .cinema-frame { min-height: 360px; }
   .cinema-type { top: 86px; max-height: 21svh; }
   .panther { top: max(118px,32%); width: max(260px,74svh); }
   .cinema-controls {
@@ -337,12 +339,11 @@ html[data-store-theme="light"] .cinema {
   .cinema .finishes { display: none; }
 }
 
-/* The extra scroll distance only applies when the model can actually render. */
+/* Two renders of the same model keep the sequence intact while WebGL loads or is unavailable. */
 .sculpture { display: none; }
-@media (prefers-reduced-motion:no-preference) and (min-height:560px) {
-  @supports (mask-image:radial-gradient(black,transparent)) {
-    .cinema[data-serpent] { height: 365svh; }
-    .cinema[data-serpent] .sculpture {
+@media (prefers-reduced-motion:no-preference) and (min-height:320px) {
+  @supports (mask-image:radial-gradient(black,transparent)) or (-webkit-mask-image:radial-gradient(black,transparent)) {
+    .cinema .sculpture {
       display: grid;
       position: absolute;
       inset: 0;
@@ -371,14 +372,50 @@ html[data-store-theme="light"] .cinema {
       transform: translate(-50%,-50%) scale(calc(.6 + .4 * var(--seal,0)));
       filter: drop-shadow(0 8px 16px #19030b40);
     }
+    .sculpture-frames {
+      position: absolute;
+      inset: 0;
+      filter: var(--finish);
+      transition: opacity .32s ease;
+    }
+    .sculpture-frames::before, .sculpture-frames::after {
+      content: "";
+      position: absolute;
+      top: calc(50% + max(0px, 42px - 2.65svh));
+      left: 50%;
+      width: min(110vw,140svh);
+      aspect-ratio: 1.44;
+      background: url('/serpent-loop.webp') center/contain no-repeat;
+      transform: translate(-50%,-50%) rotate(var(--spin,0deg)) scale(var(--lift,1));
+      opacity: calc(1 - var(--curl,0));
+    }
+    .sculpture-frames::after {
+      width: min(132vw,118svh);
+      background-image: url('/serpent-ring.webp');
+      opacity: var(--curl,0);
+    }
+    @media (max-aspect-ratio: 4/5) {
+      .sculpture-frames::before {
+        width: min(138vw,100svh);
+        transform: translate(-50%,-50%) rotate(calc(90deg + var(--spin,0deg))) scale(var(--lift,1));
+      }
+    }
+    @media (max-height: 559px) and (orientation: landscape) {
+      .sculpture-frames::before, .sculpture-frames::after { width: 104svh; }
+    }
+    .cinema[data-renderer=live] .sculpture-frames { opacity: 0; }
+    .cinema:not([data-renderer]) .sculpture span { visibility: hidden; }
     .sculpture canvas {
+      opacity: 0;
+      transition: opacity .32s ease;
       width: 100%;
       height: 100%;
       position: absolute;
       inset: 0;
       touch-action: pan-y pinch-zoom;
     }
-    .cinema[data-phase=zoom] .sculpture canvas { pointer-events: auto; cursor: grab; }
+    .cinema[data-renderer=live] .sculpture canvas { opacity: 1; }
+    .cinema[data-renderer=live][data-phase=zoom] .sculpture canvas { pointer-events: auto; cursor: grab; }
     .cinema[data-phase=zoom] .sculpture canvas:active { cursor: grabbing; }
     .sculpture span {
       place-self: end center;

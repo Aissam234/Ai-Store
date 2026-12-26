@@ -150,7 +150,6 @@
   transform: perspective(420px) rotateX(20deg) rotateY(-20deg) rotateZ(8deg);
   transition: transform 500ms cubic-bezier(.2,.7,.3,1);
 }
-.customer-ui .product-visual.large .product-symbol { --tile-size: clamp(90px,12vw,155px); }
 .customer-ui .category-card .category-symbol,
 .customer-ui .benefit-list > div > span { --tile-size: 42px; }
 .customer-ui .cart-item .product-visual .product-symbol { --tile-size: 38px; }
@@ -165,11 +164,11 @@
   filter: drop-shadow(0 2px 1px #54001478);
 }
 /* A miniature stage under the default symbols. Uploaded artwork takes priority. */
-.customer-ui :is(.product-card,.product-detail) .product-visual:has(.product-symbol) {
+.customer-ui .product-card .product-visual:has(.product-symbol) {
   background: radial-gradient(ellipse at 50% 68%,var(--ambient),transparent 67%),
     linear-gradient(150deg,var(--material-reflection),transparent 60%),var(--surface);
 }
-.customer-ui :is(.product-card,.product-detail) .product-visual:has(.product-symbol)::after {
+.customer-ui .product-card .product-visual:has(.product-symbol)::after {
   content: "";
   position: absolute;
   inset: 73% 0 4%;
@@ -177,7 +176,7 @@
   filter: drop-shadow(0 5px 6px #52001926);
   border: none;
 }
-.customer-ui :is(.product-card,.product-detail) .product-visual .product-symbol { translate: 0 -16%; }
+.customer-ui .product-card .product-visual .product-symbol { translate: 0 -16%; }
 .customer-ui .product-card .product-visual :is(.visual-label,.visual-format,.visual-corner) { display: none; }
 .customer-ui .product-grid .card-depth:nth-child(even) .product-symbol {
   background: linear-gradient(145deg,#78747b,#231e26 40%,#0f0b12 76%,#78021d);
@@ -223,53 +222,15 @@
   .customer-ui .product-grid .button.primary { border-radius: 10px; }
 }
 
-/* The detail stage draws its own orbit, then lets the artwork settle into the existing tilt. */
+/* Keep the product details in step with the artwork entrance. */
 .customer-ui .product-detail > .depth-stage {
-  border-radius: 20px;
+  width: min(100%, 560px);
+  justify-self: center;
+  border-radius: 22px;
   align-self: start;
   min-width: 0;
 }
-.customer-ui .product-detail .product-visual.large {
-  border-radius: 20px;
-  isolation: isolate;
-  overflow: hidden;
-}
-.customer-ui .product-detail .large .product-photo {
-  object-fit: contain;
-  object-position: center;
-}
-.customer-ui .product-detail .large :is(.visual-corner,.visual-label,.visual-format) { display: none; }
-.customer-ui .product-detail .large:has(.product-symbol)::before {
-  content: "";
-  position: absolute;
-  inset: 9% 7% 16%;
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side,transparent 73%,var(--material-edge) 74%,transparent 75% 86%,var(--material-edge) 86.5%,transparent 87%),
-    radial-gradient(closest-side,var(--ambient),transparent);
-  pointer-events: none;
-}
 @media (prefers-reduced-motion:no-preference) {
-  .customer-ui .product-detail .product-visual.large:has(.product-symbol)::before,
-  .customer-ui .product-detail .product-visual.large:has(.product-symbol)::after {
-    animation: unfold-platform .96s cubic-bezier(.15,.8,.24,1) both;
-  }
-  .customer-ui .product-detail .large .product-symbol {
-    animation: present-symbol 1.25s cubic-bezier(.18,.76,.26,1) both;
-  }
-  .customer-ui .product-detail .large .product-photo.image-ready {
-    animation: present-photo 1.05s cubic-bezier(.15,.73,.21,1) both;
-  }
-  .customer-ui .product-detail > .depth-stage::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(112deg,transparent 40%,#ff133314 45%,#ffffff55 50%,transparent 58%) 100% 0/360% 100%;
-    animation: product-catchlight 1.15s .15s ease-in-out both;
-  }
   .customer-ui .product-detail .product-info > :is(.card-meta,h1,.lead,.detail-price,.purchase-actions) {
     animation: detail-arrive .62s cubic-bezier(.2,.77,.28,1) backwards;
   }
@@ -277,24 +238,6 @@
   .customer-ui .product-detail .product-info .lead { animation-delay: 120ms; }
   .customer-ui .product-detail .product-info .detail-price { animation-delay: 170ms; }
   .customer-ui .product-detail .product-info .purchase-actions { animation-delay: 210ms; }
-}
-@keyframes present-symbol {
-  from { transform: perspective(520px) translateY(42%) rotateX(44deg) rotateY(-115deg) scale(.46); opacity: 0; }
-  55% { transform: perspective(520px) translateY(-7%) rotateX(10deg) rotateY(12deg) rotateZ(-4deg) scale(1.06); opacity: 1; }
-  to { transform: perspective(420px) rotateX(20deg) rotateY(-20deg) rotateZ(8deg); }
-}
-@keyframes present-photo {
-  from { transform: perspective(950px) rotateY(-32deg) translateY(9%) scale(.78); opacity: .1; }
-  to { transform: perspective(950px) rotateY(0deg) translateY(0) scale(1); opacity: 1; }
-}
-@keyframes unfold-platform {
-  from { scale: .18 .6; opacity: 0; }
-  to { scale: 1; opacity: 1; }
-}
-@keyframes product-catchlight {
-  from { background-position: 100% 0; opacity: 0; }
-  45% { opacity: .75; }
-  to { background-position: 0 0; opacity: 0; }
 }
 @keyframes detail-arrive {
   from { opacity: .12; transform: translate3d(0,18px,0); }

@@ -1,4 +1,9 @@
 {
+  "Enlarge product image for {name}": {
+    "fr": "Agrandir l’image de {name}",
+    "ar": "تكبير صورة {name}",
+    "ma": "كبّر صورة {name}"
+  },
   "Drag to rotate": {
     "fr": "Faites glisser pour tourner",
     "ar": "اسحب للتدوير",

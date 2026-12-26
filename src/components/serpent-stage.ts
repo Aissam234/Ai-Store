@@ -97,12 +97,15 @@ export async function createSerpent(canvas: HTMLCanvasElement, context: WebGL2Re
   const side = new Vector3(), normal = new Vector3();
   const forward = new Vector3(), scale = new Vector3();
   let aspect = 1, height = 1;
+  // Resizing a composited WebGL buffer can blank the layer on WebKit. Keep it
+  // stable across rotations and fit the projection to the CSS viewport instead.
+  const touch = navigator.maxTouchPoints > 0 || matchMedia("(any-pointer: coarse)").matches;
+  const size = touch ? 1024 : 1440;
+  renderer.setSize(size, size, false);
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75, 1800 / Math.max(w, h)));
-    renderer.setSize(w, h, false);
     aspect = w / h;
     height = h;
     camera.left = -Math.max(1, aspect);

@@ -28,63 +28,69 @@ function useCamera() {
     const controls = root.querySelector<HTMLElement>(".cinema-controls")!;
     const canvas = root.querySelector("canvas")!;
     let stage: Awaited<ReturnType<typeof import("./serpent-stage").createSerpent>> | undefined;
-    let loading = false;
+    let attempted = false;
+    let lost = false;
+    let start = 0;
     let stopped = false;
     let previous = 0;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     let raf = 0;
     let last = -1;
     let travel = 0;
-    // Keep the short aperture transition until the optional 3D scene is ready.
+    let slowFrames = 0;
+    // The scroll track is identical for the pre-rendered and live versions.
     async function prepare() {
-      if (loading || stopped || !travel || stage) return;
-      loading = true;
+      if (attempted || stopped || !travel) return;
+      attempted = true;
       try {
         const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
         if (!context) return;
         const { createSerpent } = await import("./serpent-stage");
         if (stopped) return;
         const model = await createSerpent(canvas, context);
-        if (stopped) return model.dispose();
+        if (stopped || lost || context.isContextLost()) return model.dispose();
         stage = model;
-        stage.render(.22, 0, 0, "ruby");
-        enable();
-      } catch (error) {
-        console.warn("3D unavailable, continuing with the aperture.", error);
+        stage.render(Math.max(.22, last), performance.now() / 1000, 0, root.dataset.finish!);
+        root.dataset.renderer = "live";
+        schedule();
+      } catch {
         fallback();
       }
     }
-    function enable() {
-      if (!stage || root.hasAttribute("data-serpent") || root.getBoundingClientRect().top < -5) return;
-      root.dataset.serpent = "ready";
-      measure();
-    }
     function fallback() {
+      lost = true;
+      delete root.dataset.renderer;
       stage?.dispose();
       stage = undefined;
-      delete root.dataset.serpent;
-      if (!stopped) measure();
+      schedule();
     }
     function draw(now: number) {
       raf = 0;
-      const top = root.getBoundingClientRect().top;
-      if (stage && !root.hasAttribute("data-serpent") && top >= -5) enable();
-      const scene = root.hasAttribute("data-serpent") && stage;
+      if (document.hidden) return;
+      const top = start - window.scrollY;
       const target = travel ? Math.min(1, Math.max(0, -top / travel)) : 0;
-      const dt = Math.min(.05, (now - previous) / 1000);
+      const elapsed = now - previous;
+      const dt = Math.min(.05, elapsed / 1000);
       previous = now;
       // Soften the steps of a mouse wheel, but never delay anchor jumps or the catalog.
       let position = target;
       const gap = target - last;
-      if (scene && target > .02 && target < .96 && Math.abs(gap) < .14 && Math.abs(gap) > .0002) {
+      if (travel && target > .02 && target < .96 && Math.abs(gap) < .14 && Math.abs(gap) > .0002) {
         position -= gap * Math.exp(-dt * 17);
         schedule();
       }
-      const progress = scene ? Math.min(1, position * 2.65) : position;
-      const playing = scene && position > .21 && position < .988 && !document.hidden;
-      if (playing) {
-        scene.render(position, now / 1000, dt, root.dataset.finish!);
-        schedule();
+      const progress = Math.min(1, position * 2.65);
+      if (stage && position > .21 && position < .985) {
+        // Ignore single long frames and tab switches. On sustained GPU stalls,
+        // hand scrolling back to the composited renders at this same position.
+        slowFrames = elapsed > 56 && elapsed < 500 ? slowFrames + 1 : Math.max(0, slowFrames - 2);
+        if (slowFrames >= 18) fallback();
+        try {
+          stage?.render(position, now / 1000, dt, root.dataset.finish!);
+          schedule();
+        } catch {
+          fallback();
+        }
       }
       if (!travel) root.dataset.phase = top <= -frame.offsetHeight * .6 ? "static" : "start";
       if (position === last) return;
@@ -92,9 +98,15 @@ function useCamera() {
       const pan = ramp(progress, 0, .46);
       const zoom = ramp(progress, 0, .74);
       const lens = ramp(progress, .37, .82);
-      const opening = scene ? ramp(position, .825, .985) : ramp(progress, .62, .975);
-      const reveal = scene ? ramp(position, .21, .35) : 0;
+      const opening = ramp(position, .825, .985);
+      const reveal = ramp(position, .21, .35);
+      frame.toggleAttribute("data-opening", opening > 0);
+      frame.toggleAttribute("data-lens", progress > .36 && reveal < 1);
+      frame.toggleAttribute("data-closeup", progress >= .68);
       const vars = frame.style;
+      vars.setProperty("--curl", String(ramp(position, .5, .72)));
+      vars.setProperty("--spin", (position - .45) * 110 + "deg");
+      vars.setProperty("--lift", String(1 + (1 - reveal) * .65 + opening * 2));
       vars.setProperty("--zoom", String(Math.pow(7, zoom)));
       vars.setProperty("--pan", String(pan));
       vars.setProperty("--recede", String(1 - ramp(progress, .015, .21)));
@@ -113,7 +125,13 @@ function useCamera() {
       if (!raf && !stopped) raf = requestAnimationFrame(draw);
     }
     function measure() {
+      start = window.scrollY + root.getBoundingClientRect().top;
+      const oldTravel = travel;
       travel = motion.matches ? Math.max(0, root.offsetHeight - frame.offsetHeight) : 0;
+      // Preserve the current shot across orientation changes without moving a reader in the catalog.
+      if (oldTravel && travel && Math.abs(travel - oldTravel) > oldTravel * .15 && last > .02 && last < .985) {
+        window.scrollTo({ top: start + travel * last, behavior: "instant" });
+      }
       stage?.resize();
       if (travel && !stage) void prepare();
       // Layout coordinates stay stable as the camera scales the image.
@@ -154,7 +172,7 @@ function useCamera() {
       canvas.removeEventListener("webglcontextlost", fallback);
       document.removeEventListener("visibilitychange", schedule);
       stage?.dispose();
-      delete root.dataset.serpent;
+      delete root.dataset.renderer;
       delete root.dataset.phase;
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
@@ -214,6 +232,7 @@ export function BrandShowcase() {
         <div className="iris" aria-hidden="true"><div /></div>
         <div className="sculpture" aria-hidden="true">
           <div className="sculpture-seal" />
+          <div className="sculpture-frames" />
           <canvas />
           <span>{t("Drag to rotate")}</span>
         </div>

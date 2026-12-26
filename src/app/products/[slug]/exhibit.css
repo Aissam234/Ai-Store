@@ -1,0 +1,158 @@
+/* The glass stage stays square while the photograph opens inside it. */
+.customer-ui .exhibit {
+  --surface: #100e13;
+  --metal: #fff;
+  --tint: color-mix(in srgb,var(--tone) 36%,transparent);
+  --ease-in: cubic-bezier(.18,.82,.2,1);
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  margin: auto;
+  padding: 0;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  color: var(--metal);
+  background:
+    linear-gradient(124deg,#fff1,transparent 27% 70%,#ffffff08),
+    radial-gradient(ellipse at 12% 84%,color-mix(in srgb,var(--edge) 23%,transparent),transparent 58%),
+    radial-gradient(ellipse at 87% 25%,var(--tint),transparent 57%),var(--surface);
+  box-shadow: inset 0 1px 0 #fff3, 0 18px 48px #08010923;
+}
+html[data-store-theme="light"] .customer-ui .exhibit {
+  --surface: #faf9f8;
+  --metal: #171419;
+}
+.customer-ui .product-detail .depth-edge { border-radius: 22px; background: var(--border); }
+.exhibit:focus-visible { outline: 3px solid var(--tone); outline-offset: 4px; }
+.exhibit-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: color-mix(in srgb,var(--tone) 75%,var(--metal));
+  opacity: .68;
+  mask-image: linear-gradient(130deg,#0005,#000 36%,#0008 58%,#000);
+}
+.exhibit-lines > g:nth-child(3n) { color: var(--edge); }
+.exhibit-lines > g:nth-child(5n) { opacity: .46; color: var(--metal); }
+.exhibit-tile {
+  display: grid;
+  position: absolute;
+  inset: 13%;
+  overflow: hidden;
+  border-radius: 18%;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px #ffffff57, 0 3px 0 #08031246, 0 7px 0 -1px var(--tint),
+    0 20px 46px #02030a5c, 0 0 32px var(--tint);
+}
+.exhibit-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 2px 2px #fff6, inset 0 -2px 3px #fff3;
+  background: linear-gradient(133deg,#fff2,transparent 21% 86%,#fff1);
+}
+.exhibit-tile .product-photo { object-fit: contain; pointer-events: none; }
+.exhibit-mark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.16;
+  text-align: center;
+  align-items: center;
+  font-size: clamp(16px,5.5cqw,30px);
+  background:
+    linear-gradient(145deg,#fff2,transparent 34% 78%,var(--tint)),
+    radial-gradient(ellipse at 0 100%,var(--tint),transparent 56%),
+    radial-gradient(ellipse at 95% 0,var(--tint),transparent 46%);
+}
+.exhibit-mark b {
+  max-width: 95%;
+  overflow-wrap: anywhere;
+  font-size: 12cqw;
+  letter-spacing: -.06em;
+  text-shadow: 0 2px 0 var(--tint), 0 5px 14px var(--tint);
+}
+.exhibit-mark:dir(rtl) b { letter-spacing: normal; }
+.exhibit-mark span:not(:empty) {
+  margin-top: .38em;
+  max-width: 94%;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  color: color-mix(in srgb,var(--tone) 42%,var(--metal));
+}
+.exhibit-toggle {
+  position: absolute;
+  inset-inline-end: 3%;
+  bottom: 3%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb,var(--surface) 90%,transparent);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.customer-ui .exhibit[aria-pressed=true] { cursor: zoom-out; }
+.exhibit[aria-pressed=true] .exhibit-tile { scale: 1.352; border-radius: 0; }
+.exhibit[aria-pressed=true] .exhibit-lines { opacity: 0; }
+.exhibit:has(.exhibit-mark) .exhibit-tile { inset: 21%; }
+.exhibit:has(.exhibit-mark)[aria-pressed=true] .exhibit-tile { scale: 1.73; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .customer-ui .product-detail .depth-stage[data-tracking=true] .depth-object { transition-duration: .18s; }
+  .exhibit-tile {
+    transition: scale .65s var(--ease-in), border-radius .58s var(--ease-in);
+    animation: exhibit-arrive 1.04s var(--ease-in) backwards;
+  }
+  .exhibit-tile .image-ready { animation: exhibit-focus .6s var(--ease-in); }
+  .exhibit-tile::after {
+    background: linear-gradient(114deg,transparent 42%,#ffffff54 50%,transparent 58%) 0 0/320% 100% no-repeat;
+    animation: exhibit-glint 1.16s .17s ease-in-out backwards;
+  }
+  .exhibit-lines { transition: opacity .5s; }
+  .exhibit-lines > g {
+    animation: exhibit-unwind 1.15s calc(75ms + var(--i) * 29ms) var(--ease-in) backwards;
+  }
+  .exhibit[data-scene=sun] .exhibit-lines > g { animation-name: exhibit-ray; animation-delay: calc(var(--i) * 12ms); }
+  .exhibit[data-scene=film] .exhibit-lines > g { animation-name: exhibit-reel; }
+  .exhibit[data-scene=cut] .exhibit-lines > g { animation-name: exhibit-splice; }
+  .exhibit:is([data-scene=film],[data-scene=cut]) .exhibit-lines > g:nth-child(odd) { --sign: -1; }
+  .exhibit[data-scene=speech] .exhibit-lines > g { animation-name: exhibit-chat; animation-delay: calc(var(--i) * 85ms); }
+  .exhibit[data-scene=curve] .exhibit-lines > g { animation-name: exhibit-sketch; }
+  .exhibit[data-scene=pulse] .exhibit-lines > g {
+    animation: exhibit-beat .72s calc(110ms + var(--i) * 13ms) ease-in-out 2 backwards;
+  }
+  .exhibit[data-scene=vinyl] .exhibit-lines > g { animation-name: exhibit-record; }
+  .exhibit[data-scene=prism] .exhibit-lines > g { animation-name: exhibit-ray; animation-delay: calc(var(--i) * 53ms); }
+  @media (hover:hover) and (pointer:fine) {
+    .exhibit:hover .exhibit-lines { transform: translate(var(--light-x,0%),var(--light-y,0%)) scale(1.08); }
+    .exhibit-lines { transition: opacity .5s, transform .9s var(--ease-in); }
+    .exhibit:hover .exhibit-toggle { color: var(--tone); }
+  }
+}
+@keyframes exhibit-arrive {
+  from { opacity: .12; transform: perspective(800px) translateY(13%) rotateY(-56deg) rotateX(20deg) scale(.72); }
+  65% { transform: perspective(800px) translateY(-1%) rotateY(5deg) rotateX(-2deg) scale(1.02); }
+  to { transform: perspective(800px) translateY(0) rotateY(0) rotateX(0) scale(1); }
+}
+@keyframes exhibit-focus { from { transform: scale(1.065); } to { transform: scale(1); } }
+@keyframes exhibit-glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes exhibit-unwind { from { transform: rotate(-75deg) scale(.28); opacity: 0; } }
+@keyframes exhibit-ray { from { transform: scale(.16); opacity: 0; } 60% { transform: scale(1.05); } }
+@keyframes exhibit-reel { from { transform: translateY(calc(var(--sign,1) * 100%)); opacity: 0; } }
+@keyframes exhibit-splice { from { transform: translateX(calc(var(--sign,1) * 100%)); opacity: 0; } }
+@keyframes exhibit-chat { from { transform: translateY(28%) scale(.44); opacity: 0; } 56% { transform: translateY(-2%); } }
+@keyframes exhibit-sketch { from { transform: skewX(48deg) scale(.5); opacity: 0; } }
+@keyframes exhibit-beat { 0%, 100% { transform: scaleY(1); } 25% { transform: scaleY(.26); } 65% { transform: scaleY(1.5); } }
+@keyframes exhibit-record { from { transform: scale(.72) rotate(-175deg); opacity: 0; } }

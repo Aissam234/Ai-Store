@@ -61,7 +61,9 @@ export function DepthStage({ children, card = false, showcase }: { children: Rea
   useEffect(() => {
     const element = stage.current;
     if (!element) return;
-    const preference = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const preference = window.matchMedia(showcase
+      ? "(prefers-reduced-motion: no-preference)"
+      : "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     const update = () => { enabled.current = preference.matches && !element.closest(".cart-item"); reset(); };
     update();
     preference.addEventListener("change", update);
@@ -83,10 +85,10 @@ export function DepthStage({ children, card = false, showcase }: { children: Rea
       observer.disconnect();
       cancelAnimationFrame(frame.current);
     };
-  }, []);
+  }, [showcase]);
 
   function move(event: PointerEvent<HTMLDivElement>) {
-    if (!enabled.current || event.pointerType === "touch" || stage.current?.dataset.visible !== "true") return;
+    if (!enabled.current || !event.isPrimary || (event.pointerType === "touch" && !showcase) || stage.current?.dataset.visible !== "true") return;
     const element = event.currentTarget;
     const bounds = element.getBoundingClientRect();
     const horizontal = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
@@ -101,7 +103,7 @@ export function DepthStage({ children, card = false, showcase }: { children: Rea
     });
   }
 
-  return <div ref={stage} className={card ? "depth-stage card-depth" : "depth-stage"} onPointerMove={move} onPointerLeave={reset} onPointerCancel={reset}>
+  return <div ref={stage} className={card ? "depth-stage card-depth" : "depth-stage"} onPointerMove={move} onPointerUp={showcase ? reset : undefined} onPointerLeave={reset} onPointerCancel={reset}>
     <div className="depth-float"><div className="depth-object"><span className="depth-edge" aria-hidden="true"/>{children}</div></div>
   </div>;
 }
