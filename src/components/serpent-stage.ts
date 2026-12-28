@@ -57,8 +57,9 @@ function skin(source: BufferGeometry) {
   return result;
 }
 
-export async function createSerpent(canvas: HTMLCanvasElement, context: WebGL2RenderingContext) {
+export async function createSerpent(canvas: HTMLCanvasElement, context: WebGL2RenderingContext, waitForRest: () => Promise<boolean>) {
   const { scene: model } = await new GLTFLoader().loadAsync("/serpent.glb");
+  if (!await waitForRest()) return;
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   const environment = studio(renderer);
   const scene = new Scene();
@@ -100,8 +101,12 @@ export async function createSerpent(canvas: HTMLCanvasElement, context: WebGL2Re
   // Resizing a composited WebGL buffer can blank the layer on WebKit. Keep it
   // stable across rotations and fit the projection to the CSS viewport instead.
   const touch = navigator.maxTouchPoints > 0 || matchMedia("(any-pointer: coarse)").matches;
-  const size = touch ? 1024 : 1440;
-  renderer.setSize(size, size, false);
+  const w = canvas.clientWidth || window.innerWidth;
+  const h = canvas.clientHeight || window.innerHeight;
+  // Budget pixels for the visible frame. Keep a square buffer for touch rotation.
+  const density = Math.min(devicePixelRatio, 1.25, 1600 / Math.max(w, h), Math.sqrt(1350000 / (w * h)));
+  const touchSize = Math.min(1024, Math.max(768, Math.round(Math.min(w, h) * 2.25)));
+  renderer.setSize(touch ? touchSize : Math.round(w * density), touch ? touchSize : Math.round(h * density), false);
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -138,12 +143,24 @@ export async function createSerpent(canvas: HTMLCanvasElement, context: WebGL2Re
   canvas.addEventListener("pointerleave", release);
   resize();
 
+  let lighting = "";
   function render(progress: number, time: number, dt: number, finish: string) {
     const curl = MathUtils.smoothstep(progress, .49, .75);
     const entry = MathUtils.smoothstep(progress, .215, .425);
     const exit = MathUtils.smoothstep(progress, .81, 1);
-    inlay.color.setHex(finish === "silver" ? 0xd8d8dc : finish === "carbon" ? 0x36343b : 0xdf0027);
-    graphite.color.setHex(finish === "carbon" ? 0x131218 : 0x302e33);
+    const light = document.documentElement.dataset.storeTheme === "light";
+    const palette = finish + (light ? "-day" : "-night");
+    if (palette !== lighting) {
+      lighting = palette;
+      const silver = finish === "silver", carbon = finish === "carbon";
+      inlay.color.setHex(silver ? 0xd6e2f3 : carbon ? 0x32333b : 0xdf0027);
+      graphite.color.setHex(silver ? 0x434c5d : carbon ? 0x111116 : 0x302e33);
+      inlay.roughness = carbon ? .36 : .25;
+      rim.color.setHex(silver ? 0xb7d8ff : 0xff3445);
+      key.color.setHex(silver ? 0xeaf3ff : 0xfff7eb);
+      // Keep dark edges against the pearl background and lift the graphite in the dark.
+      scene.environmentIntensity = light ? .56 : carbon ? .81 : .66;
+    }
     rim.intensity = 3 + 2*Math.cos(time);
     key.position.x = MathUtils.damp(key.position.x, lightX, 8, dt);
     if (drag === null) {
@@ -199,6 +216,12 @@ export async function createSerpent(canvas: HTMLCanvasElement, context: WebGL2Re
     materials.forEach(mat => mat.dispose());
     environment.dispose();
     renderer.dispose();
+  }
+  try {
+    await renderer.compileAsync(scene, camera);
+  } catch (error) {
+    dispose();
+    throw error;
   }
   return { render, resize, dispose };
 }

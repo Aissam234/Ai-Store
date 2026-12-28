@@ -9,6 +9,10 @@
 }
 .customer-ui:has(.cinema:is([data-phase="start"],[data-phase="zoom"])) .floating-contact { visibility: hidden; }
 .cinema {
+  --head-size: min(84svh,69vw);
+  --head-top: 27%;
+  --flare: #eb0a2a;
+  --finish: none;
   --ink: #f8f6f4;
   --floor: #060507;
   --metal-top: #fff;
@@ -33,9 +37,79 @@ html[data-store-theme="light"] .cinema {
   --fog: .37;
   --dust: .44;
 }
-.cinema, .finishes [data-finish="ruby"] { --flare: #eb0a2a; --finish: saturate(1); }
-.cinema [data-finish="silver"], .cinema[data-finish="silver"] { --flare: #b5b4be; --finish: grayscale(1) brightness(1.6); }
-.cinema [data-finish="carbon"], .cinema[data-finish="carbon"] { --flare: #6a2435; --finish: saturate(.45) contrast(1.15); }
+.cinema[data-finish="silver"] {
+  --flare: #b6c5dc;
+  --finish: grayscale(.96) brightness(1.48);
+  --floor: #090b10;
+  --rail: #e7effc70;
+  --metal-edge: #91a2b9;
+  --metal-face: #e3ebf6;
+  --fog: .49;
+  --dust: .36;
+}
+.cinema[data-finish="carbon"] {
+  --flare: #d00829;
+  --finish: saturate(.84) contrast(1.13);
+  --floor: #08080b;
+  --fin-top: #737780;
+  --fin-face: #2e3039;
+  --fin-base: #0e0e12;
+  --fog: .58;
+  --dust: .32;
+}
+html[data-store-theme="light"] .cinema[data-finish="silver"] {
+  --floor: #f6f8fc;
+  --flare: #879dbb;
+  --metal-top: #667487;
+  --metal-face: #202735;
+  --metal-edge: #101320;
+  --rail: #303f5866;
+  --fog: .57;
+  --dust: .22;
+}
+html[data-store-theme="light"] .cinema[data-finish="carbon"] {
+  --floor: #faf8f7;
+  --flare: #ac0825;
+  --fin-top: #fff;
+  --fin-face: #dee0e5;
+  --fin-base: #282931;
+  --fog: .32;
+  --dust: .24;
+}
+html[data-store-theme="light"] .cinema-haze {
+  background:
+    radial-gradient(ellipse 50% 42% at 50% 48%,white 8%,transparent 55%),
+    radial-gradient(ellipse 60% 50% at 50% 55%,var(--flare) 0 28%,transparent 83%);
+}
+.cinema:not([data-finish="ruby"]) .cinema-haze::after {
+  /* Fade the ends of the moving studio light before they reach the frame. */
+  mask-image: linear-gradient(transparent, black 36% 65%, transparent);
+  transform: translate3d(calc(var(--look-x,0) * 23%),0,0);
+}
+.cinema[data-finish="silver"] .cinema-haze::after {
+  background: linear-gradient(113deg, transparent 33%, #fff 48%, transparent 61%);
+}
+.cinema[data-finish="carbon"] .cinema-haze::after {
+  background: linear-gradient(66deg,transparent 33%,var(--flare) 50%,transparent 67%);
+}
+.finish-art {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--head-top) + var(--head-size) * .055);
+  width: min(96vw, var(--head-size) * 2);
+  height: min(calc(var(--head-size) * .54), max(26svh, 66svh - 200px));
+  transform: translate3d(-50%,0,0) scale(calc(1 + .17 * var(--pan,0)));
+  opacity: var(--recede,1);
+  pointer-events: none;
+}
+.finish-art svg { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion:no-preference) {
+  .finish-art svg { animation: reveal-finish .55s cubic-bezier(.2,.72,.26,1) both; }
+  @keyframes reveal-finish {
+    from { opacity: 0; transform: scale(.93); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
 .cinema-frame {
   position: sticky;
   top: 0;
@@ -63,9 +137,17 @@ html[data-store-theme="light"] .cinema {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 41% 38% at var(--light-x,50%) var(--light-y,42%),var(--flare),transparent);
+  background: radial-gradient(ellipse 41% 38% at 50% 42%,var(--flare),transparent);
+  transform: translate3d(calc(var(--look-x,0) * 43%),calc(var(--look-y,0) * 36%),0);
   opacity: .32;
 }
+/* Prioritize eye tracking over full-screen lighting on slow compositors. */
+.cinema-world[data-simple-light] .cinema-haze {
+  mask-image: none;
+  background: radial-gradient(ellipse 54% 50% at 50% 56%, var(--flare) 0 12%, transparent);
+}
+.cinema-world[data-simple-light] .cinema-haze::after { display: none; }
+.cinema[data-phase=start] .cinema-world[data-simple-light] .cinema-dust { animation-play-state: paused; }
 .cinema-type {
   position: absolute;
   top: max(106px,16%);
@@ -79,8 +161,8 @@ html[data-store-theme="light"] .cinema {
 }
 .panther {
   position: absolute;
-  width: min(84svh,69vw);
-  top: 27%;
+  width: var(--head-size);
+  top: var(--head-top);
   left: 50%;
   direction: ltr;
   aspect-ratio: 1;
@@ -96,19 +178,56 @@ html[data-store-theme="light"] .cinema {
   mask-image: linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(#000 80%, transparent 100%);
   mask-composite: intersect;
 }
-.panther-eye {
-  position: absolute;
-  width: 14%;
-  height: 11%;
-  top: 30.4%;
-  left: 26.6%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse,transparent 10%, var(--flare) 28%,transparent 69%);
-  mix-blend-mode: screen;
-  opacity: .48;
-  transform: rotate(15deg);
+.panther-face { position: relative; }
+.panther-eye { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Trace the opening between the lids in the 1254px portrait. Mirror the right
+     socket, then reverse its horizontal travel so the two eyes move together. */
+  .panther-eye {
+    --side: 1;
+    display: block;
+    position: absolute;
+    top: 32.616%;
+    left: 27.911%;
+    width: 10.846%;
+    height: 7.018%;
+    clip-path: polygon(0 8%, 15% 7%, 33% 10%, 53% 18%, 70% 31%, 84% 47%,
+      95% 66%, 100% 91%, 85% 93%, 54% 94%, 38% 90%, 24% 81%, 12% 66%, 4% 43%);
+    background: #0b0205;
+    opacity: var(--recede,1);
+    pointer-events: none;
+  }
+  .panther-eye.right {
+    left: auto;
+    right: 27.911%;
+    --side: -1;
+    transform: scaleX(-1);
+  }
+  .panther-eye::before {
+    content: "";
+    position: absolute;
+    left: 13.235%;
+    top: -22.727%;
+    width: 77.941%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    /* Sample the iris from the original photograph, keeping the catchlight on the pupil. */
+    background:
+      radial-gradient(circle at 46% 45%, #fff 0 1.6%, #ffffff70 2%, transparent 4%),
+      radial-gradient(circle, transparent 22%, #ff002524 38%, #090205 50%),
+      url('/panther.webp') 32.056% 33.885% / 1183.019% no-repeat;
+    filter: var(--finish);
+    transform: translate3d(calc(var(--side) * var(--look-x,0) * 20%),
+      max(calc(var(--look-y,0) * 7%), calc(var(--look-y,0) * 14%)),0);
+  }
+  .panther-eye::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(19deg, transparent 55%, #06020596 73%, #040304 95%),
+      radial-gradient(ellipse,transparent 42%,#070306 76%);
+  }
 }
-.panther-eye.right { left: 59.5%; transform: rotate(-15deg); }
 .cinema-vignette {
   opacity: var(--recede,1);
   background: linear-gradient(to top,var(--floor) 0%, transparent 27%),
@@ -198,16 +317,21 @@ html[data-store-theme="light"] .cinema {
   transition: border-color .25s, transform .25s;
 }
 .finishes button[aria-pressed=true] { border-color: var(--ink); }
+.finishes button[data-finish="ruby"] { --sample: linear-gradient(132deg,#570617,#ff3449 31%,#ff9f9e 34%,#cb0022 46%,#660019 68%,#ff2342); }
+.finishes button[data-finish="silver"] { --sample: linear-gradient(135deg,#444956,#e0e6ee 26%,white 35%,#a9b1c2 43%,#393f4a 55%,#fafcff 75%,#707687); }
+.finishes button[data-finish="carbon"] {
+  --sample: linear-gradient(135deg,transparent 48%,#a20018 49%,#ff2f40 52%,transparent 54%),
+    linear-gradient(135deg,#fff3,transparent 50%),repeating-conic-gradient(#292a31 0 25%,#101014 0 50%) center / 6px 6px;
+}
 .finishes button span {
-  width: clamp(42px,4.3vw,68px);
+  width: clamp(40px,3.7vw,56px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: url('/panther.webp') 50% 28%/100% no-repeat,radial-gradient(var(--flare) 15%,#1b1014 80%);
-  filter: var(--finish);
-  box-shadow: inset 0 1px 3px #ffffff78;
+  background: radial-gradient(circle at 44% 30%,transparent 37%,#0003 70%,#0007),var(--sample);
+  box-shadow: inset 0 1px 2px #ffffffad,inset 0 -2px 4px #0004,0 2px 6px #0003;
 }
 .cinema :is(a,button):focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
-.cinema[data-phase=catalog] .cinema-frame { visibility: hidden; pointer-events: none; }
+.cinema[data-phase=catalog] .cinema-frame { opacity: 0; pointer-events: none; }
 .iris { display: none; }
 .cinema + #collection {
   scroll-margin-top: 0;
@@ -225,63 +349,77 @@ html[data-store-theme="light"] .cinema {
 @media (prefers-reduced-motion:no-preference) and (min-height:320px) {
   @supports (mask-image:radial-gradient(black,transparent)) or (-webkit-mask-image:radial-gradient(black,transparent)) {
     .cinema { height: 365svh; margin-bottom: -100svh; }
-    .cinema-frame[data-closeup] .cinema-world { visibility: hidden; }
+    /* Keep the masked face and the two lens layers at their original raster size.
+       Keep them ready for reverse scrolling until the shot leaves the viewport. */
+    .cinema:not([data-offscreen]) :is(.panther, .panther-face, .panther img, .iris, .iris canvas) {
+      will-change: transform;
+    }
+    .cinema:not([data-offscreen]) :is(.cinema-world, .cinema-type, .cinema-vignette,
+      .cinema-dust, .cinema-controls, .finish-art, .lens-orbits, .sculpture, .sculpture-seal) {
+      will-change: opacity, transform;
+    }
+
+    .cinema:not([data-offscreen]) .panther-eye { will-change: opacity; }
     .cinema-frame[data-opening] {
       -webkit-mask-image: radial-gradient(circle at center, transparent calc(var(--radius) - 2px), black var(--radius));
       mask-image: radial-gradient(circle at center, transparent calc(var(--radius) - 2px), black var(--radius));
     }
-    .cinema-frame[data-lens] .iris {
+    .cinema-frame .iris {
       display: block;
       position: absolute;
       left: 50%;
       top: 50%;
       width: 100vmax;
       aspect-ratio: 1;
-      opacity: var(--iris-opacity);
-      transform: translate(-50%,-50%) scale(var(--iris-size)) rotate(var(--iris-turn));
+      opacity: var(--iris-opacity,0);
+      transform: translate3d(-50%,-50%,0) scale(var(--iris-size,.08)) rotate(var(--iris-turn,0deg));
       background: radial-gradient(circle,#010103 0 27%,var(--flare) 27.1%,#050507 27.4% 28%,transparent 29%),
         radial-gradient(circle, transparent 53%, var(--floor) 69%);
       border-radius: 50%;
     }
-    .iris > div, .iris::before {
-      content: "";
+    .iris canvas {
+      width: 100%;
+      height: 100%;
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: url('/aperture.svg') center/contain no-repeat;
       filter: var(--finish);
     }
-    .iris::before { inset: 12%; transform: rotate(calc(-2 * var(--iris-turn))); }
+    .iris canvas:first-child { transform: scale(.76) rotate(calc(-2 * var(--iris-turn,0deg))); }
+    .iris:not([data-ready]) canvas { background: url('/aperture.svg') center/contain no-repeat; }
   }
-  .cinema:not([data-phase=zoom],[data-phase=catalog]) .panther-eye { animation: eye-light 4s ease-in-out infinite alternate; }
   .cinema[data-phase=start] .cinema-dust { animation: drift 12s ease-in-out alternate infinite; }
   @keyframes drift { to { transform: translate3d(1.6%,-4%,0) scale(1.06); } }
-  .cinema .panther img {
+  .cinema .panther-face {
     animation: panther-close 7s ease-in-out alternate infinite;
     transform-origin: 50% 35%;
   }
-  .cinema:not([data-phase=start]) .panther img { animation-play-state: paused; }
+  .cinema:not([data-phase=start]) .panther-face { animation-play-state: paused; }
   @keyframes panther-close { to { scale: 1.018; } }
   .cinema-enter span::before { animation: enter-cue 2s ease-in-out infinite; }
   .finishes button:hover, .customer-ui .cinema-links a:first-child:hover { transform: translateY(-3px); }
-  @keyframes eye-light { from { opacity:.23 } to { opacity:.68 } }
   @keyframes enter-cue { 0%,100% { opacity:.25 } 50% { transform: translateY(9px); opacity:1 } }
 }
 @media (prefers-reduced-motion:reduce), (max-height:319px) {
-  .cinema[data-phase] .cinema-frame { visibility: visible; pointer-events: auto; }
+  .cinema[data-phase] .cinema-frame { opacity: 1; pointer-events: auto; }
   .panther img, .finishes button { transition: none; }
 }
 @media (max-width: 1100px) {
   .customer-ui .cinema-links a { font-size: 13px; }
   .customer-ui .cinema-links a:first-child { padding-inline: 16px; }
   .cinema-type { top: max(100px,17%); }
-  .panther { width: min(78vw,83svh); }
+  .cinema { --head-size: min(78vw,83svh); }
 }
 @media (max-width:760px) { .cinema { margin-top: -74px; } }
 @media (max-width: 850px), (max-aspect-ratio: 1/1) {
   .cinema-type { top: max(93px,15%); left: 4%; width: 92%; }
-  .panther { width: min(110vw,70svh); top: max(134px,23%); }
+  .cinema { --head-size: min(110vw,70svh); --head-top: max(134px,23%); }
+  .cinema:not([data-finish="ruby"]) { --head-size: min(94vw,70svh); --head-top: max(139px,25%); }
+  .finish-art { width: 103vw; height: calc(var(--head-size) * .5); top: calc(var(--head-top) + var(--head-size) * .11); }
   .cinema-dust { background-size: auto 80%; }
+  @media (orientation:portrait) {
+    .cinema:not([data-finish="ruby"]) .cinema-vignette { background: linear-gradient(to top, var(--floor) 0 26%, transparent 43%); }
+  }
   .cinema-copy { position: relative; isolation: isolate; }
   .cinema-copy::before {
     content: "";
@@ -308,7 +446,8 @@ html[data-store-theme="light"] .cinema {
 }
 @media (max-height:700px) and (max-width:850px), (max-height:559px) {
   .cinema-type { top: 90px; }
-  .panther { width: min(100vw,64svh); top: 23%; }
+  .cinema { --head-size: min(100vw,64svh); --head-top: 23%; }
+  .cinema:not([data-finish="ruby"]) { --head-size: min(92vw,62svh); --head-top: 24%; }
   .cinema, .cinema-frame { min-height: 320px; }
   .customer-ui .cinema-enter { display: none; }
   .cinema-controls { bottom: 18px; gap: 10px; }
@@ -320,7 +459,9 @@ html[data-store-theme="light"] .cinema {
 }
 @media (max-height:559px) and (min-width:560px) {
   .cinema-type { top: 86px; max-height: 21svh; }
-  .panther { top: max(118px,32%); width: max(260px,74svh); }
+  .cinema[data-finish] { --head-top: max(118px,32%); --head-size: max(260px,74svh); }
+  .finish-art { width: min(94vw, var(--head-size) * 1.85); height: 30svh; top: 41%; }
+  .cinema-vignette { background: linear-gradient(to top, var(--floor), transparent 22%); }
   .cinema-controls {
     inset-inline: 3%;
     grid-template-columns: 1fr auto;
@@ -333,6 +474,13 @@ html[data-store-theme="light"] .cinema {
   .customer-ui .cinema-links a { font-size: 12px; min-height: 42px; }
   .customer-ui .cinema-links a:first-child { padding-inline: 12px; }
   .finishes { justify-self: end; }
+}
+@media (hover:none) and (pointer:coarse) {
+  /* On touch screens the lighting stays fixed while the eyes follow the finger. */
+  .cinema-haze::after { display: none; }
+  .cinema[data-phase=start] .cinema-dust { animation: none; }
+  .cinema .cinema-dust, .cinema .sculpture::before { filter: none; }
+  .finish-art { transform: translate3d(-50%,0,0); }
 }
 @media (scripting:none) {
   .cinema { height: 100svh; margin-bottom: 0; }
@@ -376,7 +524,7 @@ html[data-store-theme="light"] .cinema {
       position: absolute;
       inset: 0;
       filter: var(--finish);
-      transition: opacity .32s ease;
+      transition: opacity .32s ease, visibility .32s;
     }
     .sculpture-frames::before, .sculpture-frames::after {
       content: "";
@@ -403,7 +551,7 @@ html[data-store-theme="light"] .cinema {
     @media (max-height: 559px) and (orientation: landscape) {
       .sculpture-frames::before, .sculpture-frames::after { width: 104svh; }
     }
-    .cinema[data-renderer=live] .sculpture-frames { opacity: 0; }
+    .cinema[data-renderer=live] .sculpture-frames { opacity: 0; visibility: hidden; }
     .cinema:not([data-renderer]) .sculpture span { visibility: hidden; }
     .sculpture canvas {
       opacity: 0;
@@ -415,7 +563,7 @@ html[data-store-theme="light"] .cinema {
       touch-action: pan-y pinch-zoom;
     }
     .cinema[data-renderer=live] .sculpture canvas { opacity: 1; }
-    .cinema[data-renderer=live][data-phase=zoom] .sculpture canvas { pointer-events: auto; cursor: grab; }
+    .cinema[data-renderer=live] .sculpture[data-interactive] canvas { pointer-events: auto; cursor: grab; }
     .cinema[data-phase=zoom] .sculpture canvas:active { cursor: grabbing; }
     .sculpture span {
       place-self: end center;
@@ -501,27 +649,12 @@ html[data-store-theme="light"] .cinema {
   .lens-orbits { display:none; }
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
-  .cinema .panther, .cinema .cinema-type, .lens-orbits {
-    transition: translate .65s cubic-bezier(.16,.8,.22,1);
-  }
   .cinema[data-phase=start] .panther {
-    translate: calc(var(--look-x,0)*9px) calc(var(--look-y,0)*6px);
+    translate: calc(var(--look-x,0)*9px*var(--recede,1)) calc(var(--look-y,0)*6px*var(--recede,1));
   }
   .cinema[data-phase=start] .cinema-type,
+  .cinema[data-phase=start] .finish-art,
   .cinema[data-phase=start] .lens-orbits {
     translate: calc(var(--look-x,0)*-7px) calc(var(--look-y,0)*-4px);
-  }
-  .cinema[data-phase=start] .panther-eye::before {
-    content: "";
-    position: absolute;
-    width: 5%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    left: 46%;
-    top: 41%;
-    background: white;
-    box-shadow: 0 0 6px 2px var(--flare);
-    transform: translate(calc(var(--look-x,0)*115%),calc(var(--look-y,0)*90%));
-    transition: transform .32s ease-out;
   }
 }

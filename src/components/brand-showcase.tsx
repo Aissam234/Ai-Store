@@ -13,6 +13,76 @@ const finishes = [
   ["carbon", "Black carbon"],
 ] as const;
 
+// The rails share one mirrored profile. Keep the artwork static and move the
+// whole layer with the camera instead of redrawing paths on each pointer move.
+function FinishArtwork({ finish }: { finish: typeof finishes[number][0] }) {
+  if (finish === "ruby") return null;
+  return (
+    <div className="finish-art" key={finish}>
+      <svg viewBox="0 0 1200 400" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <linearGradient id="polished-edge" x2="1" y2=".15">
+            <stop stopColor="#384353" />
+            <stop offset=".08" stopColor="#faffff" />
+            <stop offset=".2" stopColor="#6e7682" />
+            <stop offset=".33" stopColor="#12161e" />
+            <stop offset=".43" stopColor="#d0d6df" />
+            <stop offset=".54" stopColor="#fff" />
+            <stop offset=".75" stopColor="#5e6573" />
+            <stop offset="1" stopColor="#edf0f5" />
+          </linearGradient>
+          <linearGradient id="edge-light">
+            <stop stopColor="#80001a" />
+            <stop offset=".2" stopColor="#fa133c" />
+            <stop offset=".32" stopColor="#fff1f2" />
+            <stop offset=".38" stopColor="#ff2b4c" />
+            <stop offset="1" stopColor="#970016" />
+          </linearGradient>
+          {finish === "silver" ? (
+            <g id="finish-wing" fill="none">
+              <path d="M468 377C243 352 16 223 20 136S285 57 488 156" stroke="var(--rail)" strokeWidth="1.2" />
+              <path d="M478 140C219 35 17 66 47 157S302 338 482 343C225 314 79 216 74 150S294 56 478 140Z" fill="url(#polished-edge)" />
+              <path d="M475 139C215 45 26 76 61 161S331 330 455 338" stroke="url(#edge-light)" strokeWidth="3" />
+              <path d="M450 326C246 324 78 194 85 143S265 65 475 149" stroke="var(--rail)" />
+              <path d="M493 116C301 166 117 255 105 303S280 361 459 298C288 344 110 352 120 303S324 157 493 116Z" fill="url(#polished-edge)" />
+              <path d="M480 108C276 143 60 287 85 327S326 359 456 307" stroke="var(--rail)" strokeDasharray="2 7" strokeWidth="2" />
+              <path d="M117 300Q146 240 391 150" stroke="url(#edge-light)" strokeWidth="2" />
+            </g>
+          ) : (
+            <>
+              <linearGradient id="carbon-fin" x2=".22" y2=".95">
+                <stop stopColor="var(--fin-top)" />
+                <stop offset=".18" stopColor="var(--fin-face)" />
+                <stop offset=".82" stopColor="var(--fin-base)" />
+                <stop offset="1" stopColor="#161720" />
+              </linearGradient>
+              <pattern id="carbon-weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <path d="M0 0H4V4H0ZM4 4H8V8H4Z" fill="var(--ink)" opacity=".09" />
+              </pattern>
+              <g id="carbon-blade">
+                <defs><path id="blade-face" d="M7 28L456 191 429 272 112 152Q80 139 68 118Z" /></defs>
+                <use href="#blade-face" fill="url(#carbon-fin)" />
+                <use href="#blade-face" fill="url(#carbon-weave)" />
+                <path d="M7 28L456 191 445 217 72 69Z" fill="url(#polished-edge)" />
+                <path d="M31 47L435 207 434 230 95 88Z" fill="var(--fin-base)" />
+                <path d="M79 83L423 219 422 225 110 101Z" fill="url(#edge-light)" />
+                <path d="M70 119Q82 137 112 150L428 270" fill="none" stroke="url(#edge-light)" strokeWidth="2" />
+              </g>
+              <g id="finish-wing">
+                <use href="#carbon-blade" transform="translate(145 226) scale(.7 .66)" />
+                <use href="#carbon-blade" transform="translate(73 130) scale(.86 .81)" />
+                <use href="#carbon-blade" />
+              </g>
+            </>
+          )}
+        </defs>
+        <use href="#finish-wing" />
+        <use href="#finish-wing" transform="translate(1200 0) scale(-1 1)" />
+      </svg>
+    </div>
+  );
+}
+
 function ramp(value: number, from: number, to: number) {
   const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
   return t * t * (3 - 2 * t);
@@ -26,7 +96,9 @@ function useCamera() {
     const frame = root.querySelector<HTMLElement>(".cinema-frame")!;
     const portrait = root.querySelector<HTMLElement>(".panther")!;
     const controls = root.querySelector<HTMLElement>(".cinema-controls")!;
-    const canvas = root.querySelector("canvas")!;
+    const sculpture = root.querySelector<HTMLElement>(".sculpture")!;
+    const canvas = sculpture.querySelector("canvas")!;
+    const iris = root.querySelector<HTMLElement>(".iris")!;
     let stage: Awaited<ReturnType<typeof import("./serpent-stage").createSerpent>> | undefined;
     let attempted = false;
     let lost = false;
@@ -38,16 +110,101 @@ function useCamera() {
     let last = -1;
     let travel = 0;
     let slowFrames = 0;
+    let trackHeight = 0;
+    let lastScroll = -Infinity;
+
+    // Keep just the newest pointer sample. The scroll camera and gaze share one frame loop.
+    let pointer: { x: number; y: number } | undefined;
+    let gazeX = 0, gazeY = 0;
+    let gazeTime = 0, slowGazeFrames = 0;
+    let centerX = 0, eyeLine = 0, faceWidth = 0;
+    const world = frame.querySelector<HTMLElement>(".cinema-world")!;
+    function follow(event: PointerEvent) {
+      if (!event.isPrimary || !motion.matches || last > .08) return;
+      if (!gazeTime) gazeTime = performance.now();
+      pointer = { x: event.clientX, y: event.clientY };
+      schedule();
+    }
+    function center() {
+      if (!pointer) return;
+      if (!gazeTime) gazeTime = performance.now();
+      pointer = undefined;
+      schedule();
+    }
+    function releaseTouch(event: PointerEvent) {
+      if (event.pointerType !== "mouse") center();
+    }
+    function look(position: number, now: number) {
+      if (!motion.matches || position >= .08) pointer = undefined;
+      if (!pointer && !gazeX && !gazeY) { gazeTime = 0; return; }
+      const dx = pointer ? pointer.x - centerX : 0;
+      const dy = pointer ? pointer.y - eyeLine : 0;
+      // A shared focal point and elliptical limit keep both pupils inside the lids.
+      const distance = Math.hypot(dx, dy, faceWidth * .27) || 1;
+      const x = dx / distance, y = dy / distance;
+      if (gazeX === x && gazeY === y) { gazeTime = 0; return; }
+      // Use real time between frames, including dropped frames, but exclude idle time.
+      const dt = gazeTime ? Math.max(1 / 120, (now - gazeTime) / 1000) : 1 / 60;
+      gazeTime = now;
+      if (pointer && !world.hasAttribute("data-simple-light")) {
+        slowGazeFrames = dt > .05 ? slowGazeFrames + 1 : Math.max(0, slowGazeFrames - 1);
+        if (slowGazeFrames >= 4) world.dataset.simpleLight = "";
+      }
+      const ease = motion.matches ? 1 - Math.exp(-dt * (pointer ? 19 : 12)) : 1;
+      gazeX += (x - gazeX) * ease;
+      gazeY += (y - gazeY) * ease;
+      if (Math.abs(x - gazeX) + Math.abs(y - gazeY) > .001) {
+        schedule();
+      } else {
+        gazeTime = 0;
+        gazeX = x;
+        gazeY = y;
+      }
+      world.style.setProperty("--look-x", String(gazeX));
+      world.style.setProperty("--look-y", String(gazeY));
+    }
+
+    // Rasterize each ring once. SVG redraws during the fast scale/rotation were
+    // stalling the transition, especially on high-density displays.
+    function prepareLens() {
+      const blades = new window.Image();
+      blades.onload = () => {
+        if (stopped) return;
+        // The aperture fills the short side first. Avoid allocating oversized
+        // transparent textures on high-DPI portrait screens.
+        const shortSide = Math.min(frame.clientWidth, frame.clientHeight);
+        const size = Math.min(1536, Math.ceil(shortSide * Math.max(1.6, Math.min(devicePixelRatio, 2.5))));
+        for (const [index, layer] of iris.querySelectorAll("canvas").entries()) {
+          const ctx = layer.getContext("2d");
+          if (!ctx) return;
+          layer.width = layer.height = index === 0 ? Math.round(size * .76) : size;
+          ctx.drawImage(blades, 0, 0, layer.width, layer.height);
+        }
+        iris.dataset.ready = "";
+      };
+      blades.src = "/aperture.svg";
+    }
+
+    // Keep the pre-rendered loop moving if someone scrolls before Three is ready.
+    async function waitForRest() {
+      while (!stopped && performance.now() - lastScroll < 160) {
+        await new Promise(resolve => setTimeout(resolve, 160));
+      }
+      return !stopped && !lost && !!travel;
+    }
+
     // The scroll track is identical for the pre-rendered and live versions.
     async function prepare() {
       if (attempted || stopped || !travel) return;
       attempted = true;
+      prepareLens();
       try {
+        const { createSerpent } = await import("./serpent-stage");
+        if (!await waitForRest()) { attempted = false; return; }
         const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
         if (!context) return;
-        const { createSerpent } = await import("./serpent-stage");
-        if (stopped) return;
-        const model = await createSerpent(canvas, context);
+        const model = await createSerpent(canvas, context, waitForRest);
+        if (!model) { attempted = false; return; }
         if (stopped || lost || context.isContextLost()) return model.dispose();
         stage = model;
         stage.render(Math.max(.22, last), performance.now() / 1000, 0, root.dataset.finish!);
@@ -59,6 +216,7 @@ function useCamera() {
     }
     function fallback() {
       lost = true;
+      last = -1;
       delete root.dataset.renderer;
       stage?.dispose();
       stage = undefined;
@@ -68,6 +226,7 @@ function useCamera() {
       raf = 0;
       if (document.hidden) return;
       const top = start - window.scrollY;
+      root.toggleAttribute("data-offscreen", -top >= trackHeight);
       const target = travel ? Math.min(1, Math.max(0, -top / travel)) : 0;
       const elapsed = now - previous;
       const dt = Math.min(.05, elapsed / 1000);
@@ -75,10 +234,12 @@ function useCamera() {
       // Soften the steps of a mouse wheel, but never delay anchor jumps or the catalog.
       let position = target;
       const gap = target - last;
-      if (travel && target > .02 && target < .96 && Math.abs(gap) < .14 && Math.abs(gap) > .0002) {
-        position -= gap * Math.exp(-dt * 17);
+      if (travel && last >= 0 && target < 1 && Math.abs(gap) < .35 && Math.abs(gap) > .0002) {
+        const step = elapsed > 100 ? 1 / 60 : Math.min(dt, 1 / 30);
+        position -= gap * Math.exp(-step * 15);
         schedule();
       }
+      look(position, now);
       const progress = Math.min(1, position * 2.65);
       if (stage && position > .21 && position < .985) {
         // Ignore single long frames and tab switches. On sustained GPU stalls,
@@ -101,33 +262,40 @@ function useCamera() {
       const opening = ramp(position, .825, .985);
       const reveal = ramp(position, .21, .35);
       frame.toggleAttribute("data-opening", opening > 0);
-      frame.toggleAttribute("data-lens", progress > .36 && reveal < 1);
-      frame.toggleAttribute("data-closeup", progress >= .68);
+      sculpture.toggleAttribute("data-interactive", position > .3 && position < .825);
       const vars = frame.style;
-      vars.setProperty("--curl", String(ramp(position, .5, .72)));
-      vars.setProperty("--spin", (position - .45) * 110 + "deg");
-      vars.setProperty("--lift", String(1 + (1 - reveal) * .65 + opening * 2));
+      if (!stage) {
+        vars.setProperty("--curl", String(ramp(position, .5, .72)));
+        vars.setProperty("--spin", (position - .45) * 110 + "deg");
+        vars.setProperty("--lift", String(1 + (1 - reveal) * .65 + opening * 2));
+      }
       vars.setProperty("--zoom", String(Math.pow(7, zoom)));
       vars.setProperty("--pan", String(pan));
       vars.setProperty("--recede", String(1 - ramp(progress, .015, .21)));
       vars.setProperty("--focus", String(1 - ramp(progress, .43, .68)));
       vars.setProperty("--iris-opacity", String(ramp(progress, .36, .53) * (1 - reveal)));
-      vars.setProperty("--iris-size", String(.08 + lens * 1.04 + opening * 1.8));
-      vars.setProperty("--iris-turn", (lens * 100 + opening * 45) + "deg");
+      vars.setProperty("--iris-size", String(.08 + lens * 1.04));
+      vars.setProperty("--iris-turn", (lens * 100) + "deg");
       vars.setProperty("--sculpture", String(reveal * (1 - ramp(position, .935, .985))));
       vars.setProperty("--hint", String(ramp(position, .32, .4) * (1 - ramp(position, .76, .83))));
       vars.setProperty("--seal", String(ramp(position, .645, .755) * (1 - ramp(position, .805, .848))));
       vars.setProperty("--radius", opening * 81 + "vmax");
-      if (travel) root.dataset.phase = position >= .995 ? "catalog" : progress > .19 ? "zoom" : "start";
-      controls.inert = progress > .19;
+      const phase = position >= .995 ? "catalog" : progress > .19 ? "zoom" : "start";
+      if (travel && root.dataset.phase !== phase) root.dataset.phase = phase;
+      if (controls.inert !== (progress > .19)) controls.inert = progress > .19;
     }
     function schedule() {
       if (!raf && !stopped) raf = requestAnimationFrame(draw);
     }
+    function onScroll() {
+      lastScroll = performance.now();
+      schedule();
+    }
     function measure() {
       start = window.scrollY + root.getBoundingClientRect().top;
       const oldTravel = travel;
-      travel = motion.matches ? Math.max(0, root.offsetHeight - frame.offsetHeight) : 0;
+      trackHeight = root.offsetHeight;
+      travel = motion.matches ? Math.max(0, trackHeight - frame.offsetHeight) : 0;
       // Preserve the current shot across orientation changes without moving a reader in the catalog.
       if (oldTravel && travel && Math.abs(travel - oldTravel) > oldTravel * .15 && last > .02 && last < .985) {
         window.scrollTo({ top: start + travel * last, behavior: "instant" });
@@ -135,20 +303,13 @@ function useCamera() {
       stage?.resize();
       if (travel && !stage) void prepare();
       // Layout coordinates stay stable as the camera scales the image.
-      frame.style.setProperty("--eye-x", portrait.offsetWidth * .166 + "px");
-      frame.style.setProperty("--eye-y", portrait.offsetTop + portrait.offsetWidth * .352 - frame.offsetHeight / 2 + "px");
+      centerX = frame.clientWidth / 2;
+      faceWidth = portrait.offsetWidth;
+      eyeLine = portrait.offsetTop + faceWidth * .352;
+      frame.style.setProperty("--eye-x", faceWidth * .166 + "px");
+      frame.style.setProperty("--eye-y", eyeLine - frame.offsetHeight / 2 + "px");
       last = -1;
       schedule();
-    }
-    function light(event: PointerEvent) {
-      if (!motion.matches || event.pointerType !== "mouse" || last > .04) return;
-      frame.style.setProperty("--look-x", String(event.clientX / innerWidth * 2 - 1));
-      frame.style.setProperty("--look-y", String(event.clientY / innerHeight * 2 - 1));
-      frame.style.setProperty("--light-x", event.clientX / innerWidth * 100 + "%");
-      frame.style.setProperty("--light-y", event.clientY / innerHeight * 100 + "%");
-    }
-    function center() {
-      for (const key of ["--look-x", "--look-y", "--light-x", "--light-y"]) frame.style.removeProperty(key);
     }
     function revealFocusedContent(event: FocusEvent) {
       if (travel && last < 1 && event.target instanceof Element &&
@@ -159,13 +320,18 @@ function useCamera() {
     const observer = new ResizeObserver(measure);
     observer.observe(frame);
     observer.observe(root);
+    observer.observe(portrait);
     canvas.addEventListener("webglcontextlost", fallback);
     document.addEventListener("visibilitychange", schedule);
     measure();
-    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     motion.addEventListener("change", measure);
-    frame.addEventListener("pointermove", light);
-    frame.addEventListener("pointerleave", center);
+    window.addEventListener("pointermove", follow, { passive: true });
+    window.addEventListener("pointerdown", follow, { passive: true });
+    window.addEventListener("pointerup", releaseTouch);
+    window.addEventListener("pointercancel", center);
+    window.addEventListener("blur", center);
+    document.documentElement.addEventListener("pointerleave", center);
     document.addEventListener("focusin", revealFocusedContent);
     return () => {
       stopped = true;
@@ -174,11 +340,19 @@ function useCamera() {
       stage?.dispose();
       delete root.dataset.renderer;
       delete root.dataset.phase;
+      delete root.dataset.offscreen;
+      delete world.dataset.simpleLight;
+      world.style.removeProperty("--look-x");
+      world.style.removeProperty("--look-y");
       observer.disconnect();
-      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", onScroll);
       motion.removeEventListener("change", measure);
-      frame.removeEventListener("pointermove", light);
-      frame.removeEventListener("pointerleave", center);
+      window.removeEventListener("pointermove", follow);
+      window.removeEventListener("pointerdown", follow);
+      window.removeEventListener("pointerup", releaseTouch);
+      window.removeEventListener("pointercancel", center);
+      window.removeEventListener("blur", center);
+      document.documentElement.removeEventListener("pointerleave", center);
       document.removeEventListener("focusin", revealFocusedContent);
       cancelAnimationFrame(raf);
     };
@@ -188,13 +362,14 @@ function useCamera() {
 
 export function BrandShowcase() {
   const { t } = useLocale();
-  const [finish, setFinish] = useState("ruby");
+  const [finish, setFinish] = useState<(typeof finishes)[number][0]>("ruby");
   const track = useCamera();
   return (
     <section ref={track} className="cinema" data-finish={finish} aria-labelledby="store-headline">
       <div className="cinema-frame">
         <div className="cinema-world" aria-hidden="true">
           <div className="cinema-haze" />
+          <FinishArtwork finish={finish} />
           <svg className="cinema-type" viewBox="0 0 916 120" focusable="false">
             <defs>
               <linearGradient id="wordmark-metal" x1="0" x2="0" y1="0" y2="1">
@@ -220,16 +395,18 @@ export function BrandShowcase() {
               <path d="M810 2H916V25H838V48H909V71H838V95H916V118H810Z"/>
             </g>
           </svg>
-          <div className="lens-orbits"><i /><i /></div>
+          {finish === "ruby" && <div className="lens-orbits"><i /><i /></div>}
           <div className="panther">
-            <Image src="/panther.webp" width={1254} height={1254} alt="" priority unoptimized />
-            <span className="panther-eye" />
-            <span className="panther-eye right" />
+            <div className="panther-face">
+              <Image src="/panther.webp" width={1254} height={1254} alt="" priority unoptimized />
+              <span className="panther-eye" />
+              <span className="panther-eye right" />
+            </div>
           </div>
           <div className="cinema-vignette" />
           <div className="cinema-dust" />
         </div>
-        <div className="iris" aria-hidden="true"><div /></div>
+        <div className="iris" aria-hidden="true"><canvas /><canvas /></div>
         <div className="sculpture" aria-hidden="true">
           <div className="sculpture-seal" />
           <div className="sculpture-frames" />

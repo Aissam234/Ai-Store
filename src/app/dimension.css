@@ -172,7 +172,7 @@
   content: "";
   position: absolute;
   inset: 73% 0 4%;
-  background: url('/brand-platform.svg') center / contain no-repeat;
+  background: url('/brand-platform.webp') center / contain no-repeat;
   filter: drop-shadow(0 5px 6px #52001926);
   border: none;
 }
