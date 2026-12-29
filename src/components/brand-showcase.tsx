@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/locale-provider";
 import { store } from "@/config/store";
 import { Icon } from "./icon";
@@ -13,72 +13,93 @@ const finishes = [
   ["carbon", "Black carbon"],
 ] as const;
 
+// Fixed seeds keep the first frame identical on the server and the client.
+// Each ember carries a small spray of fragments painted once in CSS.
+const emberTrails = Array.from({ length: 38 }, (_, i) => {
+  const side = i % 2 ? 1 : -1;
+  const offset = (i * 37 % 97) / 97;
+  return (
+    <i key={i} style={{
+      "--direction": side,
+      "--offset": offset.toFixed(3),
+      bottom: (i * 13 % 35) + "%",
+      animationDuration: (3.6 + (i * 17 % 29) / 8) + "s",
+      animationDelay: -(i * 23 % 77) / 9 + "s",
+      "--wind": (14 + i * 19 % 85) + "px",
+      "--angle": side * (9 + i * 7 % 26) + "deg",
+    } as CSSProperties} />
+  );
+});
+
 // The rails share one mirrored profile. Keep the artwork static and move the
 // whole layer with the camera instead of redrawing paths on each pointer move.
 function FinishArtwork({ finish }: { finish: typeof finishes[number][0] }) {
   if (finish === "ruby") return null;
   return (
     <div className="finish-art" key={finish}>
-      <svg viewBox="0 0 1200 400" preserveAspectRatio="none" focusable="false">
-        <defs>
-          <linearGradient id="polished-edge" x2="1" y2=".15">
-            <stop stopColor="#384353" />
-            <stop offset=".08" stopColor="#faffff" />
-            <stop offset=".2" stopColor="#6e7682" />
-            <stop offset=".33" stopColor="#12161e" />
-            <stop offset=".43" stopColor="#d0d6df" />
-            <stop offset=".54" stopColor="#fff" />
-            <stop offset=".75" stopColor="#5e6573" />
-            <stop offset="1" stopColor="#edf0f5" />
-          </linearGradient>
-          <linearGradient id="edge-light">
-            <stop stopColor="#80001a" />
-            <stop offset=".2" stopColor="#fa133c" />
-            <stop offset=".32" stopColor="#fff1f2" />
-            <stop offset=".38" stopColor="#ff2b4c" />
-            <stop offset="1" stopColor="#970016" />
-          </linearGradient>
-          {finish === "silver" ? (
-            <g id="finish-wing" fill="none">
-              <path d="M468 377C243 352 16 223 20 136S285 57 488 156" stroke="var(--rail)" strokeWidth="1.2" />
-              <path d="M478 140C219 35 17 66 47 157S302 338 482 343C225 314 79 216 74 150S294 56 478 140Z" fill="url(#polished-edge)" />
-              <path d="M475 139C215 45 26 76 61 161S331 330 455 338" stroke="url(#edge-light)" strokeWidth="3" />
-              <path d="M450 326C246 324 78 194 85 143S265 65 475 149" stroke="var(--rail)" />
-              <path d="M493 116C301 166 117 255 105 303S280 361 459 298C288 344 110 352 120 303S324 157 493 116Z" fill="url(#polished-edge)" />
-              <path d="M480 108C276 143 60 287 85 327S326 359 456 307" stroke="var(--rail)" strokeDasharray="2 7" strokeWidth="2" />
-              <path d="M117 300Q146 240 391 150" stroke="url(#edge-light)" strokeWidth="2" />
-            </g>
-          ) : (
-            <>
-              <linearGradient id="carbon-fin" x2=".22" y2=".95">
-                <stop stopColor="var(--fin-top)" />
-                <stop offset=".18" stopColor="var(--fin-face)" />
-                <stop offset=".82" stopColor="var(--fin-base)" />
-                <stop offset="1" stopColor="#161720" />
-              </linearGradient>
-              <pattern id="carbon-weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-                <path d="M0 0H4V4H0ZM4 4H8V8H4Z" fill="var(--ink)" opacity=".09" />
-              </pattern>
-              <g id="carbon-blade">
-                <defs><path id="blade-face" d="M7 28L456 191 429 272 112 152Q80 139 68 118Z" /></defs>
-                <use href="#blade-face" fill="url(#carbon-fin)" />
-                <use href="#blade-face" fill="url(#carbon-weave)" />
-                <path d="M7 28L456 191 445 217 72 69Z" fill="url(#polished-edge)" />
-                <path d="M31 47L435 207 434 230 95 88Z" fill="var(--fin-base)" />
-                <path d="M79 83L423 219 422 225 110 101Z" fill="url(#edge-light)" />
-                <path d="M70 119Q82 137 112 150L428 270" fill="none" stroke="url(#edge-light)" strokeWidth="2" />
+      <div className="finish-motion">
+        <svg viewBox="0 0 1200 400" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="polished-edge" x2="1" y2=".15">
+              <stop stopColor="#384353" />
+              <stop offset=".08" stopColor="#faffff" />
+              <stop offset=".2" stopColor="#6e7682" />
+              <stop offset=".33" stopColor="#12161e" />
+              <stop offset=".43" stopColor="#d0d6df" />
+              <stop offset=".54" stopColor="#fff" />
+              <stop offset=".75" stopColor="#5e6573" />
+              <stop offset="1" stopColor="#edf0f5" />
+            </linearGradient>
+            <linearGradient id="edge-light">
+              <stop stopColor="#80001a" />
+              <stop offset=".2" stopColor="#fa133c" />
+              <stop offset=".32" stopColor="#fff1f2" />
+              <stop offset=".38" stopColor="#ff2b4c" />
+              <stop offset="1" stopColor="#970016" />
+            </linearGradient>
+            {finish === "silver" ? (
+              <g id="finish-wing" fill="none">
+                <path d="M468 377C243 352 16 223 20 136S285 57 488 156" stroke="var(--rail)" strokeWidth="1.2" />
+                <path d="M478 140C219 35 17 66 47 157S302 338 482 343C225 314 79 216 74 150S294 56 478 140Z" fill="url(#polished-edge)" />
+                <path d="M475 139C215 45 26 76 61 161S331 330 455 338" stroke="url(#edge-light)" strokeWidth="3" />
+                <path d="M450 326C246 324 78 194 85 143S265 65 475 149" stroke="var(--rail)" />
+                <path d="M493 116C301 166 117 255 105 303S280 361 459 298C288 344 110 352 120 303S324 157 493 116Z" fill="url(#polished-edge)" />
+                <path d="M480 108C276 143 60 287 85 327S326 359 456 307" stroke="var(--rail)" strokeDasharray="2 7" strokeWidth="2" />
+                <path d="M117 300Q146 240 391 150" stroke="url(#edge-light)" strokeWidth="2" />
               </g>
-              <g id="finish-wing">
-                <use href="#carbon-blade" transform="translate(145 226) scale(.7 .66)" />
-                <use href="#carbon-blade" transform="translate(73 130) scale(.86 .81)" />
-                <use href="#carbon-blade" />
-              </g>
-            </>
-          )}
-        </defs>
-        <use href="#finish-wing" />
-        <use href="#finish-wing" transform="translate(1200 0) scale(-1 1)" />
-      </svg>
+            ) : (
+              <>
+                <linearGradient id="carbon-fin" x2=".22" y2=".95">
+                  <stop stopColor="var(--fin-top)" />
+                  <stop offset=".18" stopColor="var(--fin-face)" />
+                  <stop offset=".82" stopColor="var(--fin-base)" />
+                  <stop offset="1" stopColor="#161720" />
+                </linearGradient>
+                <pattern id="carbon-weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <path d="M0 0H4V4H0ZM4 4H8V8H4Z" fill="var(--ink)" opacity=".09" />
+                </pattern>
+                <g id="carbon-blade">
+                  <defs><path id="blade-face" d="M7 28L456 191 429 272 112 152Q80 139 68 118Z" /></defs>
+                  <use href="#blade-face" fill="url(#carbon-fin)" />
+                  <use href="#blade-face" fill="url(#carbon-weave)" />
+                  <path d="M7 28L456 191 445 217 72 69Z" fill="url(#polished-edge)" />
+                  <path d="M31 47L435 207 434 230 95 88Z" fill="var(--fin-base)" />
+                  <path d="M79 83L423 219 422 225 110 101Z" fill="url(#edge-light)" />
+                  <path d="M70 119Q82 137 112 150L428 270" fill="none" stroke="url(#edge-light)" strokeWidth="2" />
+                </g>
+                <g id="finish-wing">
+                  <use href="#carbon-blade" transform="translate(145 226) scale(.7 .66)" />
+                  <use href="#carbon-blade" transform="translate(73 130) scale(.86 .81)" />
+                  <use href="#carbon-blade" />
+                </g>
+              </>
+            )}
+          </defs>
+          <use href="#finish-wing" />
+          <use href="#finish-wing" transform="translate(1200 0) scale(-1 1)" />
+        </svg>
+        <div className="finish-lights"><i /><i /></div>
+      </div>
     </div>
   );
 }
@@ -109,14 +130,14 @@ function useCamera() {
     let raf = 0;
     let last = -1;
     let travel = 0;
-    let slowFrames = 0;
+    let slowFrames = 0, slowCameraFrames = 0;
     let trackHeight = 0;
     let lastScroll = -Infinity;
 
     // Keep just the newest pointer sample. The scroll camera and gaze share one frame loop.
     let pointer: { x: number; y: number } | undefined;
-    let gazeX = 0, gazeY = 0;
-    let gazeTime = 0, slowGazeFrames = 0;
+    let gazeX = 0, gazeY = 0, convergence = 0;
+    let gazeTime = 0;
     let centerX = 0, eyeLine = 0, faceWidth = 0;
     const world = frame.querySelector<HTMLElement>(".cinema-world")!;
     function follow(event: PointerEvent) {
@@ -136,32 +157,33 @@ function useCamera() {
     }
     function look(position: number, now: number) {
       if (!motion.matches || position >= .08) pointer = undefined;
-      if (!pointer && !gazeX && !gazeY) { gazeTime = 0; return; }
+      if (!pointer && !gazeX && !gazeY && !convergence) { gazeTime = 0; return; }
       const dx = pointer ? pointer.x - centerX : 0;
       const dy = pointer ? pointer.y - eyeLine : 0;
       // A shared focal point and elliptical limit keep both pupils inside the lids.
-      const distance = Math.hypot(dx, dy, faceWidth * .27) || 1;
+      const distance = Math.hypot(dx, dy, faceWidth * .21) || 1;
       const x = dx / distance, y = dy / distance;
-      if (gazeX === x && gazeY === y) { gazeTime = 0; return; }
+      const near = pointer ? .095 * (1 - x*x - y*y) : 0;
+      if (gazeX === x && gazeY === y && convergence === near) { gazeTime = 0; return; }
       // Use real time between frames, including dropped frames, but exclude idle time.
-      const dt = gazeTime ? Math.max(1 / 120, (now - gazeTime) / 1000) : 1 / 60;
+      const dt = gazeTime ? Math.max(1 / 240, (now - gazeTime) / 1000) : 1 / 60;
       gazeTime = now;
-      if (pointer && !world.hasAttribute("data-simple-light")) {
-        slowGazeFrames = dt > .05 ? slowGazeFrames + 1 : Math.max(0, slowGazeFrames - 1);
-        if (slowGazeFrames >= 4) world.dataset.simpleLight = "";
-      }
-      const ease = motion.matches ? 1 - Math.exp(-dt * (pointer ? 19 : 12)) : 1;
+      const ease = motion.matches ? 1 - Math.exp(-Math.min(dt, .045) * (pointer ? 25 : 12)) : 1;
       gazeX += (x - gazeX) * ease;
       gazeY += (y - gazeY) * ease;
-      if (Math.abs(x - gazeX) + Math.abs(y - gazeY) > .001) {
+      convergence += (near - convergence) * ease;
+      if (Math.abs(x - gazeX) + Math.abs(y - gazeY) + Math.abs(near - convergence) > .001) {
         schedule();
       } else {
         gazeTime = 0;
+        convergence = near;
         gazeX = x;
         gazeY = y;
       }
       world.style.setProperty("--look-x", String(gazeX));
       world.style.setProperty("--look-y", String(gazeY));
+      // Converge slightly on a nearby pointer, relax to parallel at a distance.
+      portrait.style.setProperty("--converge", String(convergence));
     }
 
     // Rasterize each ring once. SVG redraws during the fast scale/rotation were
@@ -239,6 +261,12 @@ function useCamera() {
         position -= gap * Math.exp(-step * 15);
         schedule();
       }
+      // Lower the cost of large filtered layers only after repeated stalls.
+      // A single frame after an idle pointer or a background tab is not a stall.
+      if ((pointer || position !== last) && !root.hasAttribute("data-simple-light")) {
+        slowCameraFrames = elapsed > 55 && elapsed < 400 ? slowCameraFrames + 1 : Math.max(0, slowCameraFrames - 2);
+        if (slowCameraFrames >= 5) root.dataset.simpleLight = "";
+      }
       look(position, now);
       const progress = Math.min(1, position * 2.65);
       if (stage && position > .21 && position < .985) {
@@ -305,8 +333,9 @@ function useCamera() {
       // Layout coordinates stay stable as the camera scales the image.
       centerX = frame.clientWidth / 2;
       faceWidth = portrait.offsetWidth;
-      eyeLine = portrait.offsetTop + faceWidth * .352;
-      frame.style.setProperty("--eye-x", faceWidth * .166 + "px");
+      const day = document.documentElement.dataset.storeTheme === "light";
+      eyeLine = portrait.offsetTop + faceWidth * (day ? .345 : .352);
+      frame.style.setProperty("--eye-x", faceWidth * (day ? .169 : .166) + "px");
       frame.style.setProperty("--eye-y", eyeLine - frame.offsetHeight / 2 + "px");
       last = -1;
       schedule();
@@ -321,6 +350,7 @@ function useCamera() {
     observer.observe(frame);
     observer.observe(root);
     observer.observe(portrait);
+    window.addEventListener("store-theme", measure);
     canvas.addEventListener("webglcontextlost", fallback);
     document.addEventListener("visibilitychange", schedule);
     measure();
@@ -341,10 +371,12 @@ function useCamera() {
       delete root.dataset.renderer;
       delete root.dataset.phase;
       delete root.dataset.offscreen;
-      delete world.dataset.simpleLight;
+      delete root.dataset.simpleLight;
       world.style.removeProperty("--look-x");
       world.style.removeProperty("--look-y");
       observer.disconnect();
+      window.removeEventListener("store-theme", measure);
+      portrait.style.removeProperty("--converge");
       window.removeEventListener("scroll", onScroll);
       motion.removeEventListener("change", measure);
       window.removeEventListener("pointermove", follow);
@@ -369,6 +401,7 @@ export function BrandShowcase() {
       <div className="cinema-frame">
         <div className="cinema-world" aria-hidden="true">
           <div className="cinema-haze" />
+          <div className="ember-field">{emberTrails}</div>
           <FinishArtwork finish={finish} />
           <svg className="cinema-type" viewBox="0 0 916 120" focusable="false">
             <defs>
@@ -398,13 +431,13 @@ export function BrandShowcase() {
           {finish === "ruby" && <div className="lens-orbits"><i /><i /></div>}
           <div className="panther">
             <div className="panther-face">
-              <Image src="/panther.webp" width={1254} height={1254} alt="" priority unoptimized />
+              <Image className="night-cat" src="/panther.webp" width={1254} height={1254} alt="" unoptimized loading="eager" />
+              <Image className="day-cat" src="/lioness.webp" width={1254} height={1254} alt="" unoptimized loading="eager" />
               <span className="panther-eye" />
               <span className="panther-eye right" />
             </div>
           </div>
           <div className="cinema-vignette" />
-          <div className="cinema-dust" />
         </div>
         <div className="iris" aria-hidden="true"><canvas /><canvas /></div>
         <div className="sculpture" aria-hidden="true">

@@ -102,7 +102,7 @@ html[data-store-theme="light"] .cinema-haze {
   opacity: var(--recede,1);
   pointer-events: none;
 }
-.finish-art svg { display: block; width: 100%; height: 100%; }
+.finish-motion, .finish-art svg { display: block; width: 100%; height: 100%; }
 @media (prefers-reduced-motion:no-preference) {
   .finish-art svg { animation: reveal-finish .55s cubic-bezier(.2,.72,.26,1) both; }
   @keyframes reveal-finish {
@@ -110,6 +110,61 @@ html[data-store-theme="light"] .cinema-haze {
     to { opacity: 1; transform: scale(1); }
   }
 }
+/* Reflections travel along the two profiles, behind the face. */
+.finish-lights { position: absolute; inset: 0; }
+.finish-lights i { position: absolute; inset: 0 50% 0 0; }
+.finish-lights i + i { transform: scaleX(-1); inset: 0 0 0 50%; }
+.finish-lights i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 14% 2% at center, white 4%, #ffe7efb0 24%, transparent),
+    radial-gradient(ellipse 5% 8% at center, white 3%, #ff506bcc 18%, transparent);
+  opacity: 0;
+}
+.cinema[data-finish=silver] .finish-lights i::before {
+  background: radial-gradient(ellipse 12% 1% at center, white, transparent),
+    radial-gradient(ellipse 4% 5% at center, #fff 10%, #b9d7fc9c 39%, transparent);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .cinema[data-phase=start] .finish-motion {
+    animation: wing-breathe 5s ease-in-out alternate infinite;
+  }
+  .cinema[data-phase=start][data-finish=silver] .finish-motion {
+    animation-name: orbit-float;
+  }
+  .cinema[data-phase=start] .finish-lights i::before {
+    animation: carbon-glint 4.8s ease-in-out infinite;
+  }
+  .cinema[data-phase=start][data-finish=silver] .finish-lights i::before {
+    animation: silver-glint 5.6s linear infinite;
+  }
+  .cinema[data-phase=start][data-finish] .finish-lights i + i::before { animation-delay: -1.8s; }
+  @keyframes orbit-float {
+    from { rotate: -2deg; }
+    to { rotate: 2deg; }
+  }
+  @keyframes wing-breathe {
+    from { scale: .96 .95; }
+    to { scale: 1 1.025; }
+  }
+  @keyframes silver-glint {
+    0% { transform: translate3d(22%,-20%,0); opacity: 0; }
+    18% { transform: translate3d(-14%,-28%,0); opacity: .95; }
+    28% { transform: translate3d(-31%,-25%,0); }
+    35% { transform: translate3d(-39%,-17%,0); }
+    40% { transform: translate3d(-39%, -8%,0); }
+    50% { transform: translate3d(-31%,6%,0); opacity: 1; }
+    68% { transform: translate3d(-5%,22%,0); }
+    85%,100% { transform: translate3d(26%,33%,0); opacity: 0; }
+  }
+  @keyframes carbon-glint {
+    0% { transform: translate3d(22%,5%,0); opacity: 0; }
+    24% { opacity: 1; }
+    54%,100% { transform: translate3d(-38%,-30%,0); opacity: 0; }
+  }
+}
+
 .cinema-frame {
   position: sticky;
   top: 0;
@@ -142,12 +197,20 @@ html[data-store-theme="light"] .cinema-haze {
   opacity: .32;
 }
 /* Prioritize eye tracking over full-screen lighting on slow compositors. */
-.cinema-world[data-simple-light] .cinema-haze {
+html .cinema[data-simple-light] .cinema-world .cinema-haze {
   mask-image: none;
   background: radial-gradient(ellipse 54% 50% at 50% 56%, var(--flare) 0 12%, transparent);
 }
-.cinema-world[data-simple-light] .cinema-haze::after { display: none; }
-.cinema[data-phase=start] .cinema-world[data-simple-light] .cinema-dust { animation-play-state: paused; }
+.cinema[data-simple-light] .cinema-haze::after { display: none; }
+
+.cinema[data-simple-light] .panther img {
+  filter: none;
+  mask-image: linear-gradient(black 74%, transparent);
+  transition: opacity .32s ease;
+}
+.cinema[data-simple-light] :is(.iris canvas,.sculpture-frames,.sculpture-seal) { filter: none; }
+.cinema[data-simple-light] .panther-face { animation-play-state: paused; }
+.cinema[data-simple-light][data-phase=start] .finish-motion { animation-play-state: paused; }
 .cinema-type {
   position: absolute;
   top: max(106px,16%);
@@ -166,6 +229,7 @@ html[data-store-theme="light"] .cinema-haze {
   left: 50%;
   direction: ltr;
   aspect-ratio: 1;
+  --portrait: url('/panther.webp');
   transform-origin: 66.6% 35.2%;
   transform: translate3d(calc(-50% - var(--eye-x,0px) * var(--pan,0)), calc(-1 * var(--eye-y,0px) * var(--pan,0)),0) scale(var(--zoom,1));
 }
@@ -174,11 +238,20 @@ html[data-store-theme="light"] .cinema-haze {
   height: auto;
   display: block;
   filter: var(--finish);
-  transition: filter .55s ease;
+  transition: filter .55s ease, opacity .32s ease;
   mask-image: linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(#000 80%, transparent 100%);
   mask-composite: intersect;
 }
 .panther-face { position: relative; }
+.panther .day-cat { position: absolute; inset: 0; opacity: 0; }
+html[data-store-theme=light] .panther {
+  --portrait: url('/lioness.webp');
+  transform-origin: 66.9% 34.5%;
+}
+html[data-store-theme=light] .night-cat { opacity: 0; }
+html[data-store-theme=light] .panther .day-cat { opacity: 1; }
+html[data-store-theme=light] .cinema[data-finish=silver] .panther { --finish: grayscale(.74) contrast(1.06); }
+html[data-store-theme=light] .cinema[data-finish=carbon] .panther { --finish: contrast(1.04) brightness(.96); }
 .panther-eye { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   /* Trace the opening between the lids in the 1254px portrait. Mirror the right
@@ -197,6 +270,11 @@ html[data-store-theme="light"] .cinema-haze {
     opacity: var(--recede,1);
     pointer-events: none;
   }
+  html[data-store-theme=light] .panther-eye {
+    top: 32.05%;
+    clip-path: polygon(0 11%, 15% 4%, 32% 4%, 53% 13%, 71% 27%, 85% 46%, 94% 68%, 99% 92%,
+      83% 89%, 54% 89%, 33% 85%, 17% 70%, 7% 53%);
+  }
   .panther-eye.right {
     left: auto;
     right: 27.911%;
@@ -211,15 +289,15 @@ html[data-store-theme="light"] .cinema-haze {
     width: 77.941%;
     aspect-ratio: 1;
     border-radius: 50%;
-    /* Sample the iris from the original photograph, keeping the catchlight on the pupil. */
+    /* Move the iris underneath a separate corneal reflection. */
     background:
-      radial-gradient(circle at 46% 45%, #fff 0 1.6%, #ffffff70 2%, transparent 4%),
-      radial-gradient(circle, transparent 22%, #ff002524 38%, #090205 50%),
-      url('/panther.webp') 32.056% 33.885% / 1183.019% no-repeat;
+      radial-gradient(circle, transparent 30%, #ff002515 45%, #090205 65%),
+      var(--portrait) 32.2% 33.98% / 1280% no-repeat;
     filter: var(--finish);
-    transform: translate3d(calc(var(--side) * var(--look-x,0) * 20%),
-      max(calc(var(--look-y,0) * 7%), calc(var(--look-y,0) * 14%)),0);
+    transform: translate3d(calc((var(--side) * var(--look-x,0) + var(--converge,0)) * 23%),
+      max(calc(var(--look-y,0) * 8%), calc(var(--look-y,0) * 16%)),0);
   }
+  html[data-store-theme=light] .panther-eye::before { background-position: center, 32.16% 33.34%; }
   .panther-eye::after {
     content: "";
     position: absolute;
@@ -337,14 +415,69 @@ html[data-store-theme="light"] .cinema-haze {
   scroll-margin-top: 0;
   padding-block-start: clamp(110px,14svh,152px);
 }
-.cinema-dust {
+/* Paint the glow and fragments once, then animate the small layers together. */
+.ember-field {
+  --ember: #ff411c;
+  --hot: #ffd99e;
   position: absolute;
-  inset: -5%;
-  background: url('/flecks.svg') center / cover;
-  opacity: calc(var(--dust) * var(--recede,1));
-  filter: var(--finish);
+  inset: 9% 0 13%;
   pointer-events: none;
+  opacity: var(--recede,1);
 }
+html[data-store-theme="light"] .ember-field {
+  --ember: #ee4322;
+  --hot: #cb1017;
+}
+.cinema[data-finish="silver"] .ember-field {
+  --ember: #9cbde4;
+  --hot: #fff;
+}
+html[data-store-theme="light"] .cinema[data-finish="silver"] .ember-field {
+  --ember: #6785a9;
+  --hot: #344561;
+}
+.cinema[data-finish="carbon"] .ember-field { --ember: #fa0036; }
+.ember-field i {
+  position: absolute;
+  --drift: calc(var(--direction) * var(--travel,var(--wind)));
+  left: calc(50% + var(--direction) * (var(--ember-start,13%) + var(--offset) * var(--ember-spread,33%)));
+  width: 2px;
+  height: 7px;
+  border-radius: 80% 25%;
+  background: var(--hot);
+  box-shadow: 0 0 3px 1px var(--ember), 0 0 12px 3px var(--ember),
+    8px 15px 1px -.5px var(--ember), -15px 47px 1px var(--ember),
+    -27px -22px 0 -.5px var(--hot), 31px -41px 1px var(--ember);
+  opacity: 0;
+}
+.ember-field i:nth-child(3n) { height: 3px; }
+.ember-field i:nth-child(4n) { height: 11px; }
+.ember-field i:nth-child(5n) { width: 3px; height: 5px; }
+.cinema[data-finish="silver"] .ember-field i { border-radius: 50%; height: 2px; }
+.cinema[data-finish="carbon"] .ember-field i { border-radius: 0; }
+@media (prefers-reduced-motion:no-preference) {
+  .ember-field i {
+    animation-name: ember-rise;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-play-state: paused;
+  }
+  .cinema[data-phase=start] .ember-field i { animation-play-state: running; }
+  @keyframes ember-rise {
+    0% { transform: translate3d(0,0,0) rotate(var(--angle)) scale(.45); opacity: 0; }
+    16% { opacity: .88; }
+    34% { transform: translate3d(calc(.7 * var(--drift)),-17svh,0) rotate(var(--angle)) scale(1); opacity: .63; }
+    54% { opacity: 1; }
+    68% { transform: translate3d(calc(.45 * var(--drift)),-36svh,0) rotate(calc(-.55 * var(--angle))) scale(.62); opacity: .68; }
+    100% { transform: translate3d(var(--drift),-56svh,0) rotate(var(--angle)) scale(.28); opacity: 0; }
+  }
+}
+@media (max-width:850px), (max-aspect-ratio:1/1) {
+  .ember-field { inset: 11% 0 26%; --ember-start: 29%; --ember-spread: 17%; }
+  .ember-field i { --travel: min(10vw, var(--wind)); }
+  .ember-field i:nth-child(n+25) { display: none; }
+}
+.cinema[data-simple-light] .ember-field i:nth-child(3n) { display: none; }
 /* The lens has a machined outer rim and independently rotating blades. */
 @media (prefers-reduced-motion:no-preference) and (min-height:320px) {
   @supports (mask-image:radial-gradient(black,transparent)) or (-webkit-mask-image:radial-gradient(black,transparent)) {
@@ -355,7 +488,7 @@ html[data-store-theme="light"] .cinema-haze {
       will-change: transform;
     }
     .cinema:not([data-offscreen]) :is(.cinema-world, .cinema-type, .cinema-vignette,
-      .cinema-dust, .cinema-controls, .finish-art, .lens-orbits, .sculpture, .sculpture-seal) {
+      .cinema-controls, .finish-art, .lens-orbits, .sculpture, .sculpture-seal) {
       will-change: opacity, transform;
     }
 
@@ -388,8 +521,6 @@ html[data-store-theme="light"] .cinema-haze {
     .iris canvas:first-child { transform: scale(.76) rotate(calc(-2 * var(--iris-turn,0deg))); }
     .iris:not([data-ready]) canvas { background: url('/aperture.svg') center/contain no-repeat; }
   }
-  .cinema[data-phase=start] .cinema-dust { animation: drift 12s ease-in-out alternate infinite; }
-  @keyframes drift { to { transform: translate3d(1.6%,-4%,0) scale(1.06); } }
   .cinema .panther-face {
     animation: panther-close 7s ease-in-out alternate infinite;
     transform-origin: 50% 35%;
@@ -402,7 +533,7 @@ html[data-store-theme="light"] .cinema-haze {
 }
 @media (prefers-reduced-motion:reduce), (max-height:319px) {
   .cinema[data-phase] .cinema-frame { opacity: 1; pointer-events: auto; }
-  .panther img, .finishes button { transition: none; }
+  .cinema[data-finish] .panther img, .finishes button { transition: none; }
 }
 @media (max-width: 1100px) {
   .customer-ui .cinema-links a { font-size: 13px; }
@@ -413,10 +544,9 @@ html[data-store-theme="light"] .cinema-haze {
 @media (max-width:760px) { .cinema { margin-top: -74px; } }
 @media (max-width: 850px), (max-aspect-ratio: 1/1) {
   .cinema-type { top: max(93px,15%); left: 4%; width: 92%; }
-  .cinema { --head-size: min(110vw,70svh); --head-top: max(134px,23%); }
+  .cinema { --head-size: min(102vw,70svh); --head-top: max(134px,23%); }
   .cinema:not([data-finish="ruby"]) { --head-size: min(94vw,70svh); --head-top: max(139px,25%); }
   .finish-art { width: 103vw; height: calc(var(--head-size) * .5); top: calc(var(--head-top) + var(--head-size) * .11); }
-  .cinema-dust { background-size: auto 80%; }
   @media (orientation:portrait) {
     .cinema:not([data-finish="ruby"]) .cinema-vignette { background: linear-gradient(to top, var(--floor) 0 26%, transparent 43%); }
   }
@@ -446,11 +576,12 @@ html[data-store-theme="light"] .cinema-haze {
 }
 @media (max-height:700px) and (max-width:850px), (max-height:559px) {
   .cinema-type { top: 90px; }
-  .cinema { --head-size: min(100vw,64svh); --head-top: 23%; }
+  .cinema { --head-size: min(98vw,61svh); --head-top: 23%; }
   .cinema:not([data-finish="ruby"]) { --head-size: min(92vw,62svh); --head-top: 24%; }
   .cinema, .cinema-frame { min-height: 320px; }
   .customer-ui .cinema-enter { display: none; }
   .cinema-controls { bottom: 18px; gap: 10px; }
+  .cinema-copy::before { background: linear-gradient(transparent,var(--floor) 21% 78%,transparent); }
   .cinema-links { margin-top: 10px; }
 }
 @media (max-width: 375px) {
@@ -478,8 +609,7 @@ html[data-store-theme="light"] .cinema-haze {
 @media (hover:none) and (pointer:coarse) {
   /* On touch screens the lighting stays fixed while the eyes follow the finger. */
   .cinema-haze::after { display: none; }
-  .cinema[data-phase=start] .cinema-dust { animation: none; }
-  .cinema .cinema-dust, .cinema .sculpture::before { filter: none; }
+  .cinema .sculpture::before { filter: none; }
   .finish-art { transform: translate3d(-50%,0,0); }
 }
 @media (scripting:none) {
