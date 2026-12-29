@@ -1,0 +1,55 @@
+/* One reveal from the switch, including when the header is mirrored in RTL.
+   Capture the destination at its final colors, without intermediate blends. */
+html[data-theme-reveal] {
+  --theme-sweep: 820ms cubic-bezier(.32,.04,.2,1) both;
+}
+html[data-theme-reveal] .customer-ui,
+html[data-theme-reveal] .customer-ui * {
+  transition: none !important;
+}
+html[data-theme-reveal]::view-transition {
+  pointer-events: none;
+}
+html[data-theme-reveal]::view-transition-old(root),
+html[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-reveal]::view-transition-new(root) {
+  animation: store-reveal var(--theme-sweep);
+}
+@keyframes store-reveal {
+  from { clip-path: circle(0px at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y)); }
+}
+
+/* A separate, small texture scales with the reveal instead of repainting
+   a viewport-sized radial gradient on every frame. */
+.theme-rim { position: absolute; pointer-events: none; }
+html[data-theme-reveal] .theme-rim {
+  width: 1px;
+  height: 1px;
+  view-transition-name: theme-rim;
+}
+html[data-theme-reveal]::view-transition-group(theme-rim) {
+  z-index: 1;
+  inset: 0 auto auto 0;
+  --rim-position: translate3d(calc(var(--reveal-x) - 200px), calc(var(--reveal-y) - 200px), 0);
+  width: 400px;
+  height: 400px;
+  transform-origin: center;
+  background: radial-gradient(closest-side, transparent 90%, #ff14320e 94%, #ff18374d 97.5%, #ff254aca 99%, #fff5ee 99.6%, transparent);
+  animation: store-rim var(--theme-sweep), store-fade var(--theme-sweep);
+}
+@keyframes store-rim {
+  from { transform: var(--rim-position) scale(0); }
+  to { transform: var(--rim-position) scale(var(--reveal-scale)); }
+}
+/* Keep intermediate opacity stops out of the transform track in WebKit. */
+@keyframes store-fade {
+  from, to { opacity: 0; }
+  12%, 58% { opacity: 1; }
+}
+@media (max-width: 700px) {
+  html[data-theme-reveal] { --theme-sweep: 670ms cubic-bezier(.32,.04,.2,1) both; }
+}

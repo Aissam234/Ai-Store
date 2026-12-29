@@ -482,6 +482,9 @@ html[data-store-theme="light"] .cinema[data-finish="silver"] .ember-field {
 @media (prefers-reduced-motion:no-preference) and (min-height:320px) {
   @supports (mask-image:radial-gradient(black,transparent)) or (-webkit-mask-image:radial-gradient(black,transparent)) {
     .cinema { height: 365svh; margin-bottom: -100svh; }
+    /* The collection remains focusable while the camera covers it. */
+    .cinema[data-covered] + #collection { opacity: 0; }
+    .customer-ui:has(.cinema[data-covered]) .ambient-environment { visibility: hidden; }
     /* Keep the masked face and the two lens layers at their original raster size.
        Keep them ready for reverse scrolling until the shot leaves the viewport. */
     .cinema:not([data-offscreen]) :is(.panther, .panther-face, .panther img, .iris, .iris canvas) {

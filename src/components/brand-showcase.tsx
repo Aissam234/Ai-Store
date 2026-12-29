@@ -126,6 +126,8 @@ function useCamera() {
     let start = 0;
     let stopped = false;
     let previous = 0;
+    let settling = false;
+    let frameHeight = 0;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     let raf = 0;
     let last = -1;
@@ -257,10 +259,12 @@ function useCamera() {
       let position = target;
       const gap = target - last;
       if (travel && last >= 0 && target < 1 && Math.abs(gap) < .35 && Math.abs(gap) > .0002) {
-        const step = elapsed > 100 ? 1 / 60 : Math.min(dt, 1 / 30);
+        // Keep up with touch scrolling on lower frame rates without counting idle time.
+        const step = settling ? Math.min(elapsed / 1000, .1) : 1 / 60;
         position -= gap * Math.exp(-step * 15);
         schedule();
       }
+      settling = position !== target;
       // Lower the cost of large filtered layers only after repeated stalls.
       // A single frame after an idle pointer or a background tab is not a stall.
       if ((pointer || position !== last) && !root.hasAttribute("data-simple-light")) {
@@ -273,7 +277,7 @@ function useCamera() {
         // Ignore single long frames and tab switches. On sustained GPU stalls,
         // hand scrolling back to the composited renders at this same position.
         slowFrames = elapsed > 56 && elapsed < 500 ? slowFrames + 1 : Math.max(0, slowFrames - 2);
-        if (slowFrames >= 18) fallback();
+        if (slowFrames >= 10) fallback();
         try {
           stage?.render(position, now / 1000, dt, root.dataset.finish!);
           schedule();
@@ -281,7 +285,11 @@ function useCamera() {
           fallback();
         }
       }
-      if (!travel) root.dataset.phase = top <= -frame.offsetHeight * .6 ? "static" : "start";
+      // Only cull the underlay while the opaque shot fills the entire viewport.
+      // Restore it ahead of the aperture, including on large scroll jumps.
+      root.toggleAttribute("data-covered", !!travel && top <= 0 && frameHeight >= window.innerHeight
+        && Math.max(target, position) < .71);
+      if (!travel) root.dataset.phase = top <= -frameHeight * .6 ? "static" : "start";
       if (position === last) return;
       last = position;
       const pan = ramp(progress, 0, .46);
@@ -291,22 +299,27 @@ function useCamera() {
       const reveal = ramp(position, .21, .35);
       frame.toggleAttribute("data-opening", opening > 0);
       sculpture.toggleAttribute("data-interactive", position > .3 && position < .825);
+      // Opacity alone can leave large, fully transparent layers composited in WebKit.
+      // Keep a little overlap so each layer is ready before its fade begins.
+      world.style.visibility = progress > .74 ? "hidden" : "";
+      iris.style.visibility = progress < .28 || position > .38 ? "hidden" : "";
+      sculpture.style.visibility = position < .18 || position >= .995 ? "hidden" : "";
       const vars = frame.style;
       if (!stage) {
-        vars.setProperty("--curl", String(ramp(position, .5, .72)));
-        vars.setProperty("--spin", (position - .45) * 110 + "deg");
-        vars.setProperty("--lift", String(1 + (1 - reveal) * .65 + opening * 2));
+        sculpture.style.setProperty("--curl", String(ramp(position, .5, .72)));
+        sculpture.style.setProperty("--spin", (position - .45) * 110 + "deg");
+        sculpture.style.setProperty("--lift", String(1 + (1 - reveal) * .65 + opening * 2));
       }
-      vars.setProperty("--zoom", String(Math.pow(7, zoom)));
+      portrait.style.setProperty("--zoom", String(Math.pow(7, zoom)));
       vars.setProperty("--pan", String(pan));
       vars.setProperty("--recede", String(1 - ramp(progress, .015, .21)));
-      vars.setProperty("--focus", String(1 - ramp(progress, .43, .68)));
-      vars.setProperty("--iris-opacity", String(ramp(progress, .36, .53) * (1 - reveal)));
-      vars.setProperty("--iris-size", String(.08 + lens * 1.04));
-      vars.setProperty("--iris-turn", (lens * 100) + "deg");
-      vars.setProperty("--sculpture", String(reveal * (1 - ramp(position, .935, .985))));
-      vars.setProperty("--hint", String(ramp(position, .32, .4) * (1 - ramp(position, .76, .83))));
-      vars.setProperty("--seal", String(ramp(position, .645, .755) * (1 - ramp(position, .805, .848))));
+      world.style.setProperty("--focus", String(1 - ramp(progress, .43, .68)));
+      iris.style.setProperty("--iris-opacity", String(ramp(progress, .36, .53) * (1 - reveal)));
+      iris.style.setProperty("--iris-size", String(.08 + lens * 1.04));
+      iris.style.setProperty("--iris-turn", (lens * 100) + "deg");
+      sculpture.style.setProperty("--sculpture", String(reveal * (1 - ramp(position, .935, .985))));
+      sculpture.style.setProperty("--hint", String(ramp(position, .32, .4) * (1 - ramp(position, .76, .83))));
+      sculpture.style.setProperty("--seal", String(ramp(position, .645, .755) * (1 - ramp(position, .805, .848))));
       vars.setProperty("--radius", opening * 81 + "vmax");
       const phase = position >= .995 ? "catalog" : progress > .19 ? "zoom" : "start";
       if (travel && root.dataset.phase !== phase) root.dataset.phase = phase;
@@ -323,7 +336,8 @@ function useCamera() {
       start = window.scrollY + root.getBoundingClientRect().top;
       const oldTravel = travel;
       trackHeight = root.offsetHeight;
-      travel = motion.matches ? Math.max(0, trackHeight - frame.offsetHeight) : 0;
+      frameHeight = frame.offsetHeight;
+      travel = motion.matches ? Math.max(0, trackHeight - frameHeight) : 0;
       // Preserve the current shot across orientation changes without moving a reader in the catalog.
       if (oldTravel && travel && Math.abs(travel - oldTravel) > oldTravel * .15 && last > .02 && last < .985) {
         window.scrollTo({ top: start + travel * last, behavior: "instant" });
@@ -371,6 +385,7 @@ function useCamera() {
       delete root.dataset.renderer;
       delete root.dataset.phase;
       delete root.dataset.offscreen;
+      delete root.dataset.covered;
       delete root.dataset.simpleLight;
       world.style.removeProperty("--look-x");
       world.style.removeProperty("--look-y");
